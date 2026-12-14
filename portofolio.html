@@ -30,7 +30,7 @@
     .card-editor h3{font-size:14px;margin:0 0 14px}.save-row{display:flex;justify-content:flex-end;margin-top:16px}
     .gallery-editor{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.gallery-editor small{color:var(--muted)}
     .gallery-previews{display:flex;gap:10px;overflow-x:auto;padding:10px 0}.gallery-preview{position:relative;width:180px;min-width:180px}
-    .gallery-preview img{width:180px;height:115px;object-fit:cover;border-radius:11px;border:1px solid var(--line)}.gallery-preview button{position:absolute;right:6px;top:6px;width:28px;height:28px;border:0;border-radius:50%;background:#fff;color:#a11;cursor:pointer;font-weight:900}
+    .gallery-preview img{width:180px;height:115px;object-fit:contain;background:#f3f8fb;border-radius:11px;border:1px solid var(--line)}.gallery-preview button{position:absolute;right:6px;top:6px;width:28px;height:28px;border:0;border-radius:50%;background:#fff;color:#a11;cursor:pointer;font-weight:900}
     .upload-row{display:flex;gap:8px;align-items:center}.photo-preview{width:220px;height:275px;object-fit:cover;border-radius:18px;border:6px solid white;box-shadow:0 12px 35px rgba(22,119,184,.12)}
     .status{position:fixed;right:20px;bottom:20px;background:#123247;color:white;padding:12px 16px;border-radius:10px;font-size:12px;opacity:0;transform:translateY(10px);transition:.25s}.status.show{opacity:1;transform:none}
     @media(max-width:760px){.grid{grid-template-columns:1fr}.topbar{align-items:flex-start;gap:10px}.topbar-actions{flex-wrap:wrap;justify-content:flex-end}.section-heading{align-items:flex-start}}
@@ -60,11 +60,18 @@
 
     // Ganti dengan URL backend Node.js yang sudah di-deploy. Jangan masukkan token GitHub di sini.
     const API_BASE = 'https://fita-portfolio-api.onrender.com';
+    const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/fitaoktavia/portofolio-fitadwioktavia/main/';
+    function githubImageUrl(source) {
+      if (!source) return '';
+      if (/^(https?:\/\/|data:|blob:)/i.test(source)) return source;
+      const clean = source.replace(/^\.\//, '').replace(/^\/+/, '').split('?')[0];
+      return GITHUB_RAW_BASE + clean.split('/').map(encodeURIComponent).join('/');
+    }
     let storageMode = 'detecting';
     let adminSessionToken = '';
     const pageBase = new URL('.', window.location.href);
     function apiUrl(route) {
-      const base = API_BASE.includes('https://fita-portfolio-api.onrender.com')
+      const base = API_BASE.includes('YOUR-PORTFOLIO-API')
         ? pageBase
         : new URL(API_BASE.endsWith('/') ? API_BASE : API_BASE + '/');
       return new URL(route.replace(/^\//, ''), base);
@@ -255,11 +262,17 @@
           const preview = document.createElement('div');
           preview.className = 'gallery-preview';
           const clone = document.createElement('img');
-          const source = image.getAttribute('src') || '';
-          clone.src = new URL(source, window.location.href).href;
+          const source = image.dataset.path || image.getAttribute('src') || '';
+          // File dokumentasi tersimpan di GitHub, bukan di host editor/Render.
+          clone.src = githubImageUrl(source);
           clone.alt = image.alt || 'Preview dokumentasi';
           clone.loading = 'lazy';
           clone.decoding = 'async';
+          clone.onerror = () => {
+            clone.alt = 'Gambar gagal dimuat. Periksa apakah file sudah tersimpan di GitHub.';
+            clone.style.opacity = '.45';
+            notify('Preview gagal dimuat. Pastikan file gambar sudah tersimpan di repository GitHub.');
+          };
           const remove = document.createElement('button');
           remove.type = 'button';
           remove.innerHTML = icons.trash;
