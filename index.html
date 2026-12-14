@@ -199,7 +199,7 @@
           </div>
         </div>
         <div class="hero-photo-wrap">
-          <img class="hero-photo" src="documentation/hero/Gemini_Generated_Image_mljgt3mljgt3mljg-1797266897503.png" alt="Portrait of Fita Dwi Oktavia">
+          <img class="hero-photo" src="documentation/hero/Gemini_Generated_Image_mljgt3mljgt3mljg-1797254967945.png" alt="Portrait of Fita Dwi Oktavia">
           <div class="photo-label">OPEN TO OPPORTUNITIES ✦</div>
         </div>
       </div>
@@ -507,12 +507,12 @@
       const target = lightbox.requestFullscreen ? lightbox : lightboxImage;
       if (target.requestFullscreen) target.requestFullscreen();
     });
-    document.querySelectorAll('.doc-image, .hero-photo').forEach(image => {
-      image.classList.add('lightbox-trigger');
-      image.addEventListener('click', () => {
-        lightboxImage.src = image.currentSrc || image.src;
-        lightbox.classList.add('open');
-      });
+    document.querySelectorAll('.doc-image, .hero-photo').forEach(image => image.classList.add('lightbox-trigger'));
+    document.addEventListener('click', event => {
+      const image = event.target.closest('.doc-image, .hero-photo');
+      if (!image) return;
+      lightboxImage.src = image.currentSrc || image.src;
+      lightbox.classList.add('open');
     });
     document.querySelectorAll('.documentation-strip').forEach(strip => {
       if (strip.querySelectorAll('.doc-image').length <= 4) strip.classList.add('centered');

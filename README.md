@@ -71,3 +71,9 @@ Ganti dengan URL backend yang benar, tanpa slash di akhir. Commit `portofolio.ht
 - Jika branch repository bukan `main`, ubah `GITHUB_BRANCH`.
 - Jangan mengaktifkan CORS untuk `*` dan jangan pernah mengekspos token GitHub di browser.
 - Untuk menjalankan backend lokal: `node server.js`, lalu buka `http://localhost:3000/portofolio.html`. Untuk pemakaian lokal, `API_BASE` dapat diarahkan ke `http://localhost:3000` dan `ALLOWED_ORIGINS` perlu memuat origin halaman editor.
+
+## Pembaruan editor gambar
+- `portofolio.html` menggunakan backend Render `https://fita-portfolio-api.onrender.com`.
+- Upload gambar untuk Experience, Projects, dan Achievements menyimpan file asli ke `documentation/<kategori>/` di repository GitHub dan langsung menampilkan preview di editor.
+- Tombol hapus pada setiap thumbnail menghapus file gambar dari repository GitHub melalui endpoint admin `DELETE /api/delete-image`, lalu menyimpan perubahan `index.html`.
+- Setelah mengganti file backend, lakukan redeploy service Render. Pastikan environment variable `GITHUB_TOKEN`, `ADMIN_PASSWORD`, `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_BRANCH`, dan `ALLOWED_ORIGINS` sudah benar. Token GitHub harus memiliki akses Contents: Read and write.

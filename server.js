@@ -35,7 +35,7 @@ function cors(req, res) {
   if (origin && ALLOWED_ORIGINS.includes(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
-    res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+    res.setHeader("Access-Control-Allow-Methods", "GET,POST,DELETE,OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   }
 }
@@ -143,7 +143,7 @@ const server = http.createServer(async (req, res) => {
       sessions.set(token, Date.now() + SESSION_TTL_MS);
       return sendJson(res, 200, {ok:true, token, expiresIn:SESSION_TTL_MS});
     }
-    if ((req.method === "POST" && (pathname === "/api/save" || pathname === "/api/upload")) && !requireAdmin(req, res)) return;
+    if (((req.method === "POST" && (pathname === "/api/save" || pathname === "/api/upload")) || (req.method === "DELETE" && pathname === "/api/delete-image")) && !requireAdmin(req, res)) return;
     if (req.method === "GET" && pathname === "/api/index") {
       if (!requireGitHub(res)) return;
       const file = await githubRequest(`/repos/${GH_OWNER}/${GH_REPO}/contents/index.html?ref=${encodeURIComponent(GH_BRANCH)}`);
@@ -171,6 +171,20 @@ const server = http.createServer(async (req, res) => {
       if (!binary.length) return sendJson(res, 400, {error:"File gambar kosong."});
       await commitFile(repoPath, binary.toString("base64"), `Upload ${fileName} to documentation/${body.folder}`);
       return sendJson(res, 201, {url:repoPath, path:repoPath, message:"Gambar berhasil disimpan sebagai file asli di repository."});
+    }
+    if (req.method === "DELETE" && pathname === "/api/delete-image") {
+      if (!requireGitHub(res)) return;
+      const body = await readJson(req);
+      const repoPath = String(body.path || "").replace(/^\/+/, "");
+      const allowedPath = /^documentation\/(hero|experience|project|achievement|about)\/[a-zA-Z0-9._-]+\.(jpg|jpeg|png|gif|webp|svg)$/i;
+      if (!allowedPath.test(repoPath) || repoPath.includes("..")) return sendJson(res, 400, {error:"Path gambar tidak valid atau berada di luar folder dokumentasi."});
+      const sha = await getFileSha(repoPath);
+      if (!sha) return sendJson(res, 404, {error:"File gambar tidak ditemukan di repository GitHub."});
+      await githubRequest(`/repos/${GH_OWNER}/${GH_REPO}/contents/${encodePath(repoPath)}`, {
+        method:"DELETE", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message:`Delete ${path.basename(repoPath)} from portfolio`, sha, branch:GH_BRANCH})
+      });
+      return sendJson(res, 200, {deleted:true, path:repoPath, message:"File gambar berhasil dihapus dari GitHub."});
     }
     if (req.method === "GET" || req.method === "HEAD") return localStatic(req, res, pathname);
     return sendJson(res, 405, {error:"Method not allowed"});
