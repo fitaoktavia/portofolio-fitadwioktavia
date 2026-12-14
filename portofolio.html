@@ -64,7 +64,7 @@
     let adminSessionToken = '';
     const pageBase = new URL('.', window.location.href);
     function apiUrl(route) {
-      const base = API_BASE.includes('YOUR-PORTFOLIO-API')
+      const base = API_BASE.includes('https://fita-portfolio-api.onrender.com')
         ? pageBase
         : new URL(API_BASE.endsWith('/') ? API_BASE : API_BASE + '/');
       return new URL(route.replace(/^\//, ''), base);
