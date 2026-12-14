@@ -970,14 +970,6 @@
             toggle.querySelector(".edit-icon").innerHTML = icons.close;
             toggle.querySelector(".edit-label").textContent = "Tutup";
           });
-          if (storageMode === "static") {
-            const note = document.createElement("p");
-            note.style.cssText =
-              "background:#fff8e6;border:1px solid #f1d58b;padding:12px 16px;border-radius:12px;font-size:12px;line-height:1.7";
-            note.textContent =
-              "Mode GitHub Pages: perubahan akan diunduh sebagai index.html. Setelah itu unggah/ganti file index.html di repository agar website publik ikut berubah. Gambar yang diunggah akan disematkan langsung ke file HTML.";
-            editor.prepend(note);
-          }
         } catch (error) {
           editor.innerHTML = "";
           const message = document.createElement("p");
