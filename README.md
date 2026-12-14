@@ -87,3 +87,10 @@ Ganti dengan URL backend yang benar, tanpa slash di akhir. Commit `portofolio.ht
 - Foto utama dapat dihapus. Saat foto utama diganti, editor menyimpan path baru terlebih dahulu lalu mencoba menghapus file lama dari folder `documentation/hero/`.
 - Penghapusan galeri menyimpan perubahan HTML terlebih dahulu sebelum menghapus file dari GitHub, untuk mengurangi risiko halaman publik menunjuk ke file yang sudah terhapus.
 - Setelah deploy ZIP ini, pastikan `API_BASE` di `portofolio.html` menunjuk ke URL backend Render yang aktif dan origin GitHub Pages tercantum di `ALLOWED_ORIGINS`.
+
+
+## Pembaruan pengurutan dan pendidikan
+- Editor Experience, Projects, dan Achievements mendukung drag-and-drop dengan handle tahan/geser, termasuk perangkat layar sentuh. Perubahan urutan langsung disimpan ke `index.html` di GitHub.
+- Urutan halaman publik mengikuti urutan DOM yang disimpan editor; nomor project diperbarui otomatis setelah pengurutan.
+- Bagian About menyediakan tombol Tambah Pendidikan, hapus pendidikan, edit institusi/detail, dan drag-and-drop untuk mengatur urutan.
+- Penyimpanan HTML diserialisasi agar request commit tidak saling mendahului. Tombol simpan juga dikunci selama proses submit sehingga satu klik menjalankan satu proses penyimpanan.

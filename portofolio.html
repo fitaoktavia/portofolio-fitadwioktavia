@@ -27,7 +27,7 @@
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}
     label{display:block;font-size:11px;font-weight:800;color:#3e6278;margin-bottom:6px}
     input,textarea{width:100%;border:1px solid #cce4f2;border-radius:10px;padding:11px 12px;color:var(--ink);font:12px/1.5 'Poppins',sans-serif;background:#fbfdff}
-    textarea{min-height:90px;resize:vertical}.card-editor{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+    textarea{min-height:90px;resize:vertical}.card-editor{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}.sortable-handle{display:flex;align-items:center;gap:8px;margin:-2px 0 12px;color:#54758a;font-size:11px;font-weight:700;cursor:grab;touch-action:none;user-select:none}.sortable-handle:active{cursor:grabbing}.sortable-handle .grip{font-size:20px;line-height:1;color:var(--blue)}.sortable-item.is-dragging{opacity:.45;border:2px dashed var(--blue);background:#f2faff}.sortable-list{min-height:12px}.sort-hint{font-size:11px;color:var(--muted);margin:0 0 12px}.education-editor-list{margin:14px 0}.education-editor-list .card-editor{background:#fbfdff}
     .card-editor h3{font-size:14px;margin:0 0 14px}.save-row{display:flex;justify-content:flex-end;margin-top:16px}
     .gallery-editor{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.gallery-editor small{color:var(--muted)}
     .gallery-previews{display:flex;gap:10px;overflow-x:auto;padding:10px 0}.gallery-preview{position:relative;width:180px;min-width:180px}
@@ -109,16 +109,23 @@
       if (!response.ok) throw new Error(result && result.error ? result.error : `HTTP ${response.status}`);
       return result;
     }
+    let saveQueue = Promise.resolve();
     async function saveDocument() {
       if (storageMode !== 'github-api' && storageMode !== 'local') {
         throw new Error('Backend GitHub belum terhubung. Isi API_BASE dengan URL server.js yang aktif.');
       }
-      const html = '<!DOCTYPE html>\n' + portfolioDocument.documentElement.outerHTML;
-      const response = await fetch(apiUrl('api/save'), {
-        method: 'POST', headers: authHeaders({'Content-Type':'application/json'}), body: JSON.stringify({html})
-      });
-      const result = await readResponse(response, 'json');
-      notify(result.message || 'index.html berhasil di-commit ke GitHub. GitHub Pages akan deploy otomatis.');
+      const commit = async () => {
+        const html = '<!DOCTYPE html>\n' + portfolioDocument.documentElement.outerHTML;
+        const response = await fetch(apiUrl('api/save'), {
+          method: 'POST', headers: authHeaders({'Content-Type':'application/json'}), body: JSON.stringify({html})
+        });
+        const result = await readResponse(response, 'json');
+        notify(result.message || 'index.html berhasil di-commit ke GitHub. GitHub Pages akan deploy otomatis.');
+        return result;
+      };
+      const pending = saveQueue.then(commit, commit);
+      saveQueue = pending.catch(() => {});
+      return pending;
     }
 
     const icons = {
@@ -177,13 +184,15 @@
       button.className = 'button primary';
       button.innerHTML = icons.save + '<span>Simpan Perubahan</span>';
       button.addEventListener('click', async () => {
+        if (button.disabled) return;
         button.disabled = true;
+        button.dataset.saving = 'true';
         try {
           await callback();
           await saveDocument();
         }
         catch (error) { notify(error.message); }
-        finally { button.disabled = false; }
+        finally { button.disabled = false; delete button.dataset.saving; }
       });
       row.appendChild(button);
       return row;
@@ -404,6 +413,76 @@
       return shell;
     }
 
+    function addSortableHandle(wrapper, sourceItem, label, listSelector = null) {
+      wrapper.classList.add('sortable-item');
+      wrapper.dataset.sortLabel = label;
+      wrapper._sourceItem = sourceItem;
+      const handle = document.createElement('div');
+      handle.className = 'sortable-handle';
+      handle.setAttribute('role', 'button');
+      handle.setAttribute('aria-label', `Tahan dan geser untuk mengurutkan ${label}`);
+      handle.innerHTML = '<span class="grip">⠿</span><span>Tahan dan geser untuk mengubah urutan</span>';
+      wrapper.prepend(handle);
+      let dragging = false;
+      let moved = false;
+      let startX = 0, startY = 0;
+      const onMove = event => {
+        if (!dragging) return;
+        const dx = Math.abs(event.clientX - startX), dy = Math.abs(event.clientY - startY);
+        if (dx + dy > 4) moved = true;
+        if (!moved) return;
+        const under = document.elementFromPoint(event.clientX, event.clientY)?.closest('.sortable-item');
+        if (!under || under === wrapper || under.parentElement !== wrapper.parentElement) return;
+        const rect = under.getBoundingClientRect();
+        const after = event.clientY > rect.top + rect.height / 2;
+        under.parentElement.insertBefore(wrapper, after ? under.nextSibling : under);
+      };
+      const onEnd = async () => {
+        if (!dragging) return;
+        dragging = false;
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', onEnd);
+        document.removeEventListener('pointercancel', onEnd);
+        wrapper.classList.remove('is-dragging');
+        if (!moved) return;
+        const list = wrapper.parentElement;
+        const ordered = Array.from(list.querySelectorAll(':scope > .sortable-item'));
+        ordered.forEach((editorItem, index) => {
+          const source = editorItem._sourceItem;
+          if (source && source.parentElement) source.parentElement.appendChild(source);
+          const heading = editorItem.querySelector('h3');
+          const titleMap = {Experience:'Pengalaman', Projects:'Proyek', Achievements:'Pencapaian', Pendidikan:'Pendidikan'};
+          if (heading && titleMap[editorItem.dataset.sortLabel]) heading.textContent = `${titleMap[editorItem.dataset.sortLabel]} ${index + 1}`;
+        });
+        // Refresh project numbering to reflect the saved visual order.
+        if (listSelector === 'projects') {
+          portfolioDocument.querySelectorAll('#projects .project-card').forEach((card, i) => {
+            const number = card.querySelector('.project-number');
+            if (number) number.textContent = String(i + 1).padStart(2, '0');
+          });
+        }
+        try { await saveDocument(); notify(`Urutan ${label} berhasil diperbarui.`); }
+        catch (error) { notify(`Gagal menyimpan urutan: ${error.message}`, 'error'); }
+      };
+      handle.addEventListener('pointerdown', event => {
+        if (event.button !== undefined && event.button !== 0) return;
+        dragging = true; moved = false; startX = event.clientX; startY = event.clientY;
+        wrapper.classList.add('is-dragging');
+        document.addEventListener('pointermove', onMove);
+        document.addEventListener('pointerup', onEnd);
+        document.addEventListener('pointercancel', onEnd);
+        event.preventDefault();
+      });
+    }
+
+    function makeSortableList(parent, label) {
+      parent.classList.add('sortable-list');
+      const hint = document.createElement('p');
+      hint.className = 'sort-hint';
+      hint.textContent = 'Atur urutan dengan menahan ikon ⠿ lalu geser item. Perubahan tersimpan otomatis.';
+      parent.appendChild(hint);
+    }
+
     function buildAboutEditor() {
       const shell = sectionShell('About');
       const body = shell.querySelector('.section-body');
@@ -417,15 +496,52 @@
         fields.push(() => profile.textContent = profileField.control.value.trim());
         grid.append(profileField.wrapper);
 
-        boxes[0].querySelectorAll('.education').forEach((education, index) => {
-          const strong = education.querySelector('strong');
-          const span = education.querySelector('span');
-          const title = field(`Pendidikan ${index + 1} - Institusi`, strong?.textContent.trim() || '', {full:false});
-          const detail = field(`Pendidikan ${index + 1} - Detail`, span?.textContent.trim() || '', {full:true, textarea:true});
-          fields.push(() => strong.textContent = title.control.value.trim());
-          fields.push(() => span.textContent = detail.control.value.trim());
-          grid.append(title.wrapper, detail.wrapper);
+        const educationList = document.createElement('div');
+        educationList.className = 'education-editor-list full';
+        makeSortableList(educationList, 'Pendidikan');
+        const renderEducation = () => {
+          educationList.querySelectorAll('.sortable-item').forEach(node => node.remove());
+          Array.from(boxes[0].querySelectorAll('.education')).forEach((education, index) => {
+            const strong = education.querySelector('strong');
+            const span = education.querySelector('span');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'card-editor';
+            const heading = document.createElement('h3');
+            heading.textContent = `Pendidikan ${index + 1}`;
+            const row = document.createElement('div'); row.className = 'grid';
+            const title = field('Institusi / Sekolah', strong?.textContent.trim() || '');
+            const detail = field('Detail Pendidikan', span?.textContent.trim() || '', {full:true, textarea:true});
+            row.append(title.wrapper, detail.wrapper);
+            wrapper.append(heading, row);
+            const actions = document.createElement('div'); actions.className = 'card-actions';
+            const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'icon-button danger'; remove.title = 'Hapus pendidikan'; remove.innerHTML = icons.trash;
+            remove.addEventListener('click', async () => {
+              if (!confirm('Hapus data pendidikan ini?')) return;
+              education.remove();
+              try { await saveDocument(); await initialize(['About']); notify('Pendidikan berhasil dihapus.'); }
+              catch (error) { notify(error.message, 'error'); }
+            });
+            actions.append(remove); wrapper.append(actions);
+            fields.push(() => { strong.textContent = title.control.value.trim(); });
+            fields.push(() => { span.textContent = detail.control.value.trim(); });
+            addSortableHandle(wrapper, education, 'Pendidikan');
+            educationList.appendChild(wrapper);
+          });
+        };
+        renderEducation();
+        const addEducation = document.createElement('button');
+        addEducation.type = 'button'; addEducation.className = 'button secondary';
+        addEducation.innerHTML = icons.plus + '<span>Tambah Pendidikan</span>';
+        addEducation.addEventListener('click', async () => {
+          const education = portfolioDocument.createElement('div');
+          education.className = 'education';
+          education.innerHTML = '<strong>Nama Institusi / Sekolah</strong><span>Jurusan · Periode · Keterangan</span>';
+          const first = boxes[0].querySelector('.education');
+          if (first) first.parentElement.insertBefore(education, first); else boxes[0].appendChild(education);
+          try { await saveDocument(); await initialize(['About']); notify('Pendidikan baru ditambahkan.'); }
+          catch (error) { notify(error.message, 'error'); }
         });
+        grid.append(educationList, addEducation);
       }
       if (boxes[1]) {
         const bring = boxes[1].querySelector('p');
@@ -433,7 +549,6 @@
         fields.push(() => bring.textContent = bringField.control.value.trim());
         grid.append(bringField.wrapper);
       }
-
       body.append(grid);
       body.append(galleryEditor(portfolioDocument.querySelector('#about'), 'about'));
       body.append(saveButton(() => fields.forEach(update => update())));
@@ -443,6 +558,7 @@
     function buildExperienceEditor() {
       const shell = sectionShell('Experience', addExperience);
       const body = shell.querySelector('.section-body');
+      makeSortableList(body, 'Experience');
       portfolioDocument.querySelectorAll('#experience .timeline-item').forEach((item, index) => {
         const card = item.querySelector('.experience-card');
         const title = card.querySelector('h3');
@@ -477,6 +593,7 @@
             list.appendChild(li);
           });
         }));
+        addSortableHandle(wrapper, item, 'Experience');
         body.appendChild(wrapper);
       });
       return shell;
@@ -485,6 +602,7 @@
     function buildProjectEditor() {
       const shell = sectionShell('Projects', addProject);
       const body = shell.querySelector('.section-body');
+      makeSortableList(body, 'Projects');
       portfolioDocument.querySelectorAll('#projects .project-card').forEach((card, index) => {
         const tag = card.querySelector('.project-tag');
         const title = card.querySelector('h3');
@@ -523,6 +641,7 @@
             list.appendChild(li);
           });
         }));
+        addSortableHandle(wrapper, card, 'Projects', 'projects');
         body.appendChild(wrapper);
       });
       return shell;
@@ -531,7 +650,8 @@
     function buildAchievementEditor() {
       const shell = sectionShell('Achievements', addAchievement);
       const body = shell.querySelector('.section-body');
-      portfolioDocument.querySelectorAll('.achievement').forEach((item, index) => {
+      makeSortableList(body, 'Achievements');
+      portfolioDocument.querySelectorAll('#achievements .achievement, .achievements .achievement').forEach((item, index) => {
         const strong = item.querySelector('strong');
         const span = item.querySelector('span');
         const wrapper = document.createElement('div');
@@ -550,6 +670,7 @@
           strong.textContent = placeField.control.value.trim();
           span.textContent = detailField.control.value.trim();
         }));
+        addSortableHandle(wrapper, item, 'Achievements');
         body.appendChild(wrapper);
       });
       return shell;
