@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: fita-portfolio-api
+    runtime: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    healthCheckPath: /api/health
+    envVars:
+      - key: GITHUB_OWNER
+        value: fitaoktavia
+      - key: GITHUB_REPO
+        value: portofolio-fitadwioktavia
+      - key: GITHUB_BRANCH
+        value: main
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://fitaoktavia.github.io

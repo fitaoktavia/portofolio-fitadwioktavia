@@ -1,1657 +1,527 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portfolio website of FITA DWI OKTAVIA — Electrical Automation Engineering graduate, robotics, automation, AI, network engineering and industrial data acquisition."
-    />
-    <meta name="theme-color" content="#73c8ff" />
-    <title>FITA DWI OKTAVIA — Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --sky: #72c8ff;
-        --sky2: #a9e0ff;
-        --deep: #1677b8;
-        --ink: #153247;
-        --muted: #667b8b;
-        --white: #ffffff;
-        --soft: #f3fbff;
-        --line: #d9edf9;
-        --shadow: 0 20px 60px rgba(24, 119, 184, 0.13);
-        --radius: 26px;
-      }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      html,
-      body,
-      body * {
-        font-family: "Poppins", sans-serif;
-      }
-      body {
-        font-family: "Poppins", sans-serif;
-        color: var(--ink);
-        background: #fff;
-        line-height: 1.7;
-        overflow-x: hidden;
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      img {
-        max-width: 100%;
-        display: block;
-      }
-      .container {
-        width: min(1120px, 92%);
-        margin: auto;
-      }
-      .nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 100;
-        background: rgba(255, 255, 255, 0.82);
-        backdrop-filter: blur(16px);
-        border-bottom: 1px solid rgba(217, 237, 249, 0.8);
-      }
-      .nav-inner {
-        height: 76px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .logo {
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        color: var(--deep);
-        font-size: 18px;
-      }
-      .nav-links {
-        display: flex;
-        gap: 27px;
-        align-items: center;
-        font-size: 13px;
-        font-weight: 600;
-        color: #496779;
-      }
-      .nav-links a {
-        transition: 0.25s;
-      }
-      .nav-links a:hover {
-        color: var(--deep);
-      }
-      .nav-cta {
-        background: var(--deep);
-        color: white !important;
-        padding: 10px 17px;
-        border-radius: 999px;
-        box-shadow: 0 8px 20px rgba(22, 119, 184, 0.2);
-      }
-      .menu {
-        display: none;
-        border: 0;
-        background: none;
-        font-size: 25px;
-        color: var(--deep);
-      }
-      .hero {
-        min-height: 100vh;
-        position: relative;
-        display: flex;
-        align-items: center;
-        padding: 120px 0 70px;
-        background:
-          radial-gradient(circle at 15% 15%, #e8f8ff 0 20%, transparent 40%),
-          linear-gradient(135deg, #fff 0%, #f6fcff 55%, #e9f8ff 100%);
-        overflow: hidden;
-      }
-      .blob {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(2px);
-        opacity: 0.55;
-        pointer-events: none;
-      }
-      .blob.one {
-        width: 430px;
-        height: 430px;
-        background: #b9e7ff;
-        right: -150px;
-        top: -120px;
-      }
-      .blob.two {
-        width: 240px;
-        height: 240px;
-        background: #d9f3ff;
-        left: -100px;
-        bottom: -70px;
-      }
-      .hero-grid {
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 65px;
-        align-items: center;
-        position: relative;
-        z-index: 1;
-      }
-      .eyebrow {
-        display: inline-flex;
-        gap: 9px;
-        align-items: center;
-        padding: 8px 14px;
-        border-radius: 999px;
-        background: white;
-        border: 1px solid var(--line);
-        color: var(--deep);
-        font-size: 12px;
-        font-weight: 700;
-        box-shadow: 0 8px 30px rgba(24, 119, 184, 0.08);
-        margin-bottom: 20px;
-      }
-      .eyebrow i {
-        width: 8px;
-        height: 8px;
-        background: var(--sky);
-        border-radius: 50%;
-        display: block;
-        box-shadow: 0 0 0 5px #e3f6ff;
-      }
-      h1 {
-        font-size: clamp(42px, 6vw, 72px);
-        line-height: 1.03;
-        letter-spacing: -0.05em;
-        margin-bottom: 20px;
-        color: #123247;
-      }
-      h1 span {
-        color: var(--deep);
-      }
-      .hero-copy {
-        font-size: 16px;
-        color: var(--muted);
-        max-width: 680px;
-      }
-      .hero-copy b {
-        color: var(--ink);
-      }
-      .hero-actions {
-        display: flex;
-        gap: 13px;
-        flex-wrap: wrap;
-        margin: 28px 0;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        padding: 13px 19px;
-        border-radius: 13px;
-        font-weight: 700;
-        font-size: 13px;
-        transition: 0.25s;
-        border: 1px solid transparent;
-      }
-      .btn-primary {
-        background: var(--deep);
-        color: white;
-        box-shadow: 0 12px 28px rgba(22, 119, 184, 0.22);
-      }
-      .btn-primary:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 16px 35px rgba(22, 119, 184, 0.28);
-      }
-      .btn-secondary {
-        background: white;
-        border-color: var(--line);
-        color: var(--deep);
-      }
-      .btn-secondary:hover {
-        transform: translateY(-3px);
-        border-color: var(--sky);
-      }
-      .socials {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .socials a {
-        padding: 8px 12px;
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        font-weight: 600;
-      }
-      .hero-photo-wrap {
-        position: relative;
-        justify-self: end;
-        width: min(390px, 100%);
-      }
-      .hero-photo-wrap::before {
-        content: "";
-        position: absolute;
-        inset: -18px 18px 18px -18px;
-        border: 2px solid #bce8ff;
-        border-radius: 36px;
-        transform: rotate(-5deg);
-      }
-      .hero-photo {
-        position: relative;
-        border-radius: 34px;
-        overflow: hidden;
-        box-shadow: var(--shadow);
-        border: 7px solid white;
-        aspect-ratio: 4/5;
-        object-fit: cover;
-        object-position: center 25%;
-      }
-      .photo-label {
-        position: absolute;
-        right: -20px;
-        bottom: 25px;
-        background: white;
-        border: 1px solid var(--line);
-        padding: 13px 17px;
-        border-radius: 16px;
-        box-shadow: var(--shadow);
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--deep);
-      }
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 13px;
-        margin-top: 26px;
-        max-width: 620px;
-      }
-      .stat {
-        padding: 16px;
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.78);
-        border-radius: 16px;
-      }
-      .stat strong {
-        font-size: 21px;
-        color: var(--deep);
-        display: block;
-      }
-      .stat span {
-        font-size: 10px;
-        color: var(--muted);
-      }
-      section {
-        padding: 105px 0;
-      }
-      .section-head {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        gap: 25px;
-        margin-bottom: 48px;
-      }
-      .kicker {
-        font-size: 11px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        font-weight: 800;
-        color: var(--deep);
-        margin-bottom: 9px;
-      }
-      .section-head h2 {
-        font-size: clamp(30px, 4vw, 45px);
-        line-height: 1.1;
-        letter-spacing: -0.04em;
-      }
-      .section-head p {
-        max-width: 480px;
-        color: var(--muted);
-        font-size: 13px;
-      }
-      .about {
-        background: var(--soft);
-      }
-      .about-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 45px;
-      }
-      .about-box {
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 30px;
-        box-shadow: 0 10px 35px rgba(22, 119, 184, 0.05);
-      }
-      .about-box h3 {
-        margin-bottom: 12px;
-        font-size: 18px;
-      }
-      .about-box p {
-        color: var(--muted);
-        font-size: 13px;
-      }
-      .education {
-        margin-top: 20px;
-        padding-top: 20px;
-        border-top: 1px solid var(--line);
-      }
-      .education strong {
-        display: block;
-        color: var(--ink);
-        font-size: 14px;
-      }
-      .education span {
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .timeline {
-        position: relative;
-        margin-left: 14px;
-        padding-left: 35px;
-      }
-      .timeline::before {
-        content: "";
-        position: absolute;
-        left: 5px;
-        top: 0;
-        bottom: 0;
-        width: 2px;
-        background: linear-gradient(var(--sky), #dff5ff);
-      }
-      .timeline-item {
-        position: relative;
-        margin-bottom: 30px;
-      }
-      .timeline-dot {
-        position: absolute;
-        left: -48px;
-        top: 17px;
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        background: white;
-        border: 2px solid #bfe9ff;
-        font-size: 14px;
-        box-shadow: 0 5px 18px rgba(22, 119, 184, 0.1);
-      }
-      .experience-card {
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: 22px;
-        padding: 25px;
-        box-shadow: 0 10px 35px rgba(22, 119, 184, 0.05);
-      }
-      .card-top {
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-        align-items: flex-start;
-      }
-      .experience-card h3 {
-        font-size: 18px;
-        line-height: 1.3;
-      }
-      .role {
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--deep);
-        margin-top: 4px;
-      }
-      .date {
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--deep);
-        white-space: nowrap;
-        background: #eaf8ff;
-        padding: 6px 10px;
-        border-radius: 999px;
-      }
-      .location {
-        display: block;
-        color: #8498a6;
-        font-size: 11px;
-        margin: 9px 0 14px;
-      }
-      .experience-card ul,
-      .project-bullets {
-        padding-left: 19px;
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .experience-card li,
-      .project-bullets li {
-        margin-bottom: 6px;
-      }
-      .projects {
-        background: linear-gradient(#fff, #f7fcff);
-      }
-      .project-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
-      }
-      .project-card {
-        position: relative;
-        border: 1px solid var(--line);
-        border-radius: 24px;
-        padding: 27px;
-        background: white;
-        min-height: 310px;
-        transition: 0.3s;
-        overflow: hidden;
-      }
-      .project-card::after {
-        content: "";
-        position: absolute;
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
-        right: -75px;
-        top: -75px;
-        background: #e8f8ff;
-      }
-      .project-card:hover {
-        transform: translateY(-6px);
-        box-shadow: var(--shadow);
-        border-color: #b8e5fb;
-      }
-      .project-number {
-        position: absolute;
-        right: 22px;
-        top: 18px;
-        color: #c8ebfc;
-        font-weight: 800;
-        font-size: 28px;
-        z-index: 1;
-      }
-      .project-content {
-        position: relative;
-        z-index: 2;
-      }
-      .project-tag {
-        display: inline-block;
-        color: var(--deep);
-        background: #eaf8ff;
-        padding: 5px 9px;
-        border-radius: 999px;
-        font-size: 9px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        margin-bottom: 13px;
-      }
-      .project-card h3 {
-        font-size: 18px;
-        line-height: 1.3;
-        margin-bottom: 10px;
-        max-width: 85%;
-      }
-      .project-card p {
-        font-size: 12px;
-        color: var(--muted);
-        margin-bottom: 14px;
-      }
-      .chips {
-        display: flex;
-        gap: 7px;
-        flex-wrap: wrap;
-        margin: 12px 0;
-      }
-      .chips span {
-        font-size: 9px;
-        font-weight: 700;
-        color: #487086;
-        border: 1px solid var(--line);
-        background: #fbfeff;
-        padding: 5px 8px;
-        border-radius: 999px;
-      }
-      .skills {
-        background: var(--soft);
-      }
-      .skills-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
-      }
-      .skill-group {
-        padding: 24px;
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: 20px;
-      }
-      .skill-group h3 {
-        font-size: 14px;
-        margin-bottom: 10px;
-      }
-      .mini-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-      }
-      .mini-card {
-        display: flex;
-        gap: 15px;
-        align-items: flex-start;
-        padding: 20px;
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-      }
-      .mini-icon {
-        width: 32px;
-        height: 32px;
-        flex: none;
-        border-radius: 10px;
-        background: #eaf8ff;
-        color: var(--deep);
-        display: grid;
-        place-items: center;
-      }
-      .mini-card h3 {
-        font-size: 13px;
-        line-height: 1.35;
-      }
-      .mini-card p {
-        font-size: 10px;
-        color: var(--muted);
-        margin-top: 3px;
-      }
-      .achievements {
-        margin-top: 42px;
-      }
-      .achievement-grid {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 12px;
-      }
-      .achievement {
-        padding: 18px;
-        border: 1px solid var(--line);
-        background: white;
-        border-radius: 18px;
-        min-height: 130px;
-      }
-      .achievement strong {
-        display: block;
-        font-size: 18px;
-        color: var(--deep);
-        margin-bottom: 7px;
-      }
-      .achievement span {
-        display: block;
-        color: var(--muted);
-        font-size: 10px;
-        line-height: 1.55;
-      }
-      .contact {
-        background: #123247;
-        color: white;
-        position: relative;
-        overflow: hidden;
-      }
-      .contact::before {
-        content: "";
-        position: absolute;
-        width: 450px;
-        height: 450px;
-        border-radius: 50%;
-        right: -170px;
-        top: -220px;
-        background: rgba(114, 200, 255, 0.15);
-      }
-      .contact-grid {
-        display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 50px;
-        align-items: center;
-        position: relative;
-        z-index: 1;
-      }
-      .contact .kicker {
-        color: var(--sky2);
-      }
-      .contact h2 {
-        font-size: clamp(32px, 4vw, 50px);
-        line-height: 1.08;
-        letter-spacing: -0.04em;
-      }
-      .contact p {
-        color: #b9d0de;
-        font-size: 13px;
-        margin-top: 15px;
-        max-width: 570px;
-      }
-      .contact-card {
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 24px;
-        padding: 25px;
-        backdrop-filter: blur(10px);
-      }
-      .contact-item {
-        display: flex;
-        gap: 13px;
-        align-items: center;
-        padding: 13px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        font-size: 12px;
-      }
-      .contact-item:last-child {
-        border-bottom: 0;
-      }
-      .contact-icon {
-        width: 35px;
-        height: 35px;
-        display: grid;
-        place-items: center;
-        border-radius: 10px;
-        background: rgba(114, 200, 255, 0.16);
-        color: var(--sky2);
-      }
-      footer {
-        background: #0d2637;
-        color: #8eabbc;
-        padding: 22px 0;
-        font-size: 10px;
-      }
-      footer .footer-inner {
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-      }
-      .reveal {
-        opacity: 0;
-        transform: translateY(18px);
-        transition:
-          opacity 0.65s ease,
-          transform 0.65s ease;
-      }
-      .reveal.show {
-        opacity: 1;
-        transform: none;
-      }
-      .documentation-strip {
-        display: flex;
-        gap: 12px;
-        overflow-x: auto;
-        padding: 14px 2px 8px;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: thin;
-        justify-content: flex-start;
-      }
-      .documentation-strip.centered {
-        justify-content: center;
-      }
-      .documentation-strip:empty {
-        display: none;
-      }
-      .documentation-strip .doc-image {
-        width: 220px;
-        min-width: 220px;
-        height: 150px;
-        object-fit: cover;
-        border-radius: 14px;
-        border: 1px solid var(--line);
-        cursor: zoom-in;
-        scroll-snap-align: center;
-        background: #eef8fe;
-      }
-      .lightbox {
-        position: fixed;
-        inset: 0;
-        z-index: 1000;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-        background: rgba(7, 24, 36, 0.92);
-      }
-      .lightbox.open {
-        display: flex;
-      }
-      .lightbox img {
-        max-width: 96vw;
-        max-height: 92vh;
-        object-fit: contain;
-        border-radius: 12px;
-        box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
-      }
-      .lightbox-close,
-      .lightbox-fullscreen {
-        position: absolute;
-        top: 18px;
-        border: 0;
-        border-radius: 999px;
-        background: white;
-        color: #123247;
-        font-weight: 800;
-        cursor: pointer;
-      }
-      .lightbox-close {
-        right: 18px;
-        width: 44px;
-        height: 44px;
-        font-size: 22px;
-      }
-      .lightbox-fullscreen {
-        right: 72px;
-        padding: 12px 16px;
-        font-size: 12px;
-      }
-      .hero-photo {
-        cursor: zoom-in;
-      }
-      @media (max-width: 850px) {
-        .nav-links {
-          display: none;
-          position: absolute;
-          top: 76px;
-          left: 0;
-          right: 0;
-          padding: 20px;
-          background: white;
-          border-bottom: 1px solid var(--line);
-          flex-direction: column;
-        }
-        .nav-links.open {
-          display: flex;
-        }
-        .menu {
-          display: block;
-        }
-        .hero-grid,
-        .about-grid,
-        .contact-grid {
-          grid-template-columns: 1fr;
-        }
-        .hero-photo-wrap {
-          justify-self: center;
-          max-width: 330px;
-          order: -1;
-        }
-        .hero {
-          padding-top: 110px;
-        }
-        .section-head {
-          display: block;
-        }
-        .section-head p {
-          margin-top: 15px;
-        }
-        .project-grid,
-        .skills-grid,
-        .mini-grid {
-          grid-template-columns: 1fr;
-        }
-        .achievement-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-      @media (max-width: 520px) {
-        .stats {
-          grid-template-columns: 1fr;
-        }
-        .card-top {
-          display: block;
-        }
-        .date {
-          display: inline-block;
-          margin-top: 10px;
-        }
-        .achievement-grid {
-          grid-template-columns: 1fr;
-        }
-        section {
-          padding: 75px 0;
-        }
-        .hero-actions .btn {
-          width: 100%;
-          justify-content: center;
-        }
-        footer .footer-inner {
-          display: block;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <nav class="nav">
-      <div class="container nav-inner">
-        <a class="logo" href="#home">PORTOFOLIO</a>
-        <button
-          class="menu"
-          aria-label="Open menu"
-          onclick="
-            document.querySelector('.nav-links').classList.toggle('open')
-          "
-        >
-          ☰
-        </button>
-        <div class="nav-links">
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+<!DOCTYPE html>
+<html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio website of FITA DWI OKTAVIA — Electrical Automation Engineering graduate, robotics, automation, AI, network engineering and industrial data acquisition.">
+  <meta name="theme-color" content="#73c8ff">
+  <!-- Media uploaded by the portfolio editor is stored as regular files under documentation/<category>/. -->
+  <title>FITA DWI OKTAVIA — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky:#72c8ff; --sky2:#a9e0ff; --deep:#1677b8; --ink:#153247;
+      --muted:#667b8b; --white:#ffffff; --soft:#f3fbff; --line:#d9edf9;
+      --shadow:0 20px 60px rgba(24,119,184,.13);
+      --radius:26px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    html, body, body *{font-family:'Poppins',sans-serif;} body{font-family:'Poppins',sans-serif;color:var(--ink);background:#fff;line-height:1.7;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1120px,92%);margin:auto}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(217,237,249,.8)}
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-weight:800;letter-spacing:.08em;color:var(--deep);font-size:18px}
+    .nav-links{display:flex;gap:27px;align-items:center;font-size:13px;font-weight:600;color:#496779}
+    .nav-links a{transition:.25s}
+    .nav-links a:hover{color:var(--deep)}
+    .nav-cta{background:var(--deep);color:white!important;padding:10px 17px;border-radius:999px;box-shadow:0 8px 20px rgba(22,119,184,.2)}
+    .menu{display:none;border:0;background:none;font-size:25px;color:var(--deep)}
+    .hero{min-height:100vh;position:relative;display:flex;align-items:center;padding:120px 0 70px;background:radial-gradient(circle at 15% 15%,#e8f8ff 0 20%,transparent 40%),linear-gradient(135deg,#fff 0%,#f6fcff 55%,#e9f8ff 100%);overflow:hidden}
+    .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
+    .blob.one{width:430px;height:430px;background:#b9e7ff;right:-150px;top:-120px}
+    .blob.two{width:240px;height:240px;background:#d9f3ff;left:-100px;bottom:-70px}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:65px;align-items:center;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;gap:9px;align-items:center;padding:8px 14px;border-radius:999px;background:white;border:1px solid var(--line);color:var(--deep);font-size:12px;font-weight:700;box-shadow:0 8px 30px rgba(24,119,184,.08);margin-bottom:20px}
+    .eyebrow i{width:8px;height:8px;background:var(--sky);border-radius:50%;display:block;box-shadow:0 0 0 5px #e3f6ff}
+    h1{font-size:clamp(42px,6vw,72px);line-height:1.03;letter-spacing:-.05em;margin-bottom:20px;color:#123247}
+    h1 span{color:var(--deep)}
+    .hero-copy{font-size:16px;color:var(--muted);max-width:680px}
+    .hero-copy b{color:var(--ink)}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin:28px 0}
+    .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border-radius:13px;font-weight:700;font-size:13px;transition:.25s;border:1px solid transparent}
+    .btn-primary{background:var(--deep);color:white;box-shadow:0 12px 28px rgba(22,119,184,.22)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 35px rgba(22,119,184,.28)}
+    .btn-secondary{background:white;border-color:var(--line);color:var(--deep)}
+    .btn-secondary:hover{transform:translateY(-3px);border-color:var(--sky)}
+    .socials{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px}
+    .socials a{padding:8px 12px;background:white;border:1px solid var(--line);border-radius:10px;font-weight:600}
+    .hero-photo-wrap{position:relative;justify-self:end;width:min(390px,100%)}
+    .hero-photo-wrap::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:2px solid #bce8ff;border-radius:36px;transform:rotate(-5deg)}
+    .hero-photo{position:relative;border-radius:34px;overflow:hidden;box-shadow:var(--shadow);border:7px solid white;aspect-ratio:4/5;object-fit:cover;object-position:center 25%}
+    .photo-label{position:absolute;right:-20px;bottom:25px;background:white;border:1px solid var(--line);padding:13px 17px;border-radius:16px;box-shadow:var(--shadow);font-size:11px;font-weight:700;color:var(--deep)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:26px;max-width:620px}
+    .stat{padding:16px;border:1px solid var(--line);background:rgba(255,255,255,.78);border-radius:16px}
+    .stat strong{font-size:21px;color:var(--deep);display:block}
+    .stat span{font-size:10px;color:var(--muted)}
+    section{padding:105px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:48px}
+    .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--deep);margin-bottom:9px}
+    .section-head h2{font-size:clamp(30px,4vw,45px);line-height:1.1;letter-spacing:-.04em}
+    .section-head p{max-width:480px;color:var(--muted);font-size:13px}
+    .about{background:var(--soft)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+    .about-box{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:0 10px 35px rgba(22,119,184,.05)}
+    .about-box h3{margin-bottom:12px;font-size:18px}
+    .about-box p{color:var(--muted);font-size:13px}
+    .education{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+    .education strong{display:block;color:var(--ink);font-size:14px}
+    .education span{color:var(--muted);font-size:12px}
+    .timeline{position:relative;margin-left:14px;padding-left:35px}
+    .timeline::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:linear-gradient(var(--sky),#dff5ff)}
+    .timeline-item{position:relative;margin-bottom:30px}
+    .timeline-dot{position:absolute;left:-48px;top:17px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:white;border:2px solid #bfe9ff;font-size:14px;box-shadow:0 5px 18px rgba(22,119,184,.1)}
+    .experience-card{background:white;border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 10px 35px rgba(22,119,184,.05)}
+    .card-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+    .experience-card h3{font-size:18px;line-height:1.3}
+    .role{font-size:12px;font-weight:600;color:var(--deep);margin-top:4px}
+    .date{font-size:11px;font-weight:700;color:var(--deep);white-space:nowrap;background:#eaf8ff;padding:6px 10px;border-radius:999px}
+    .location{display:block;color:#8498a6;font-size:11px;margin:9px 0 14px}
+    .experience-card ul,.project-bullets{padding-left:19px;color:var(--muted);font-size:12px}
+    .experience-card li,.project-bullets li{margin-bottom:6px}
+    .projects{background:linear-gradient(#fff,#f7fcff)}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .project-card{position:relative;border:1px solid var(--line);border-radius:24px;padding:27px;background:white;min-height:310px;transition:.3s;overflow:hidden}
+    .project-card::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-75px;top:-75px;background:#e8f8ff}
+    .project-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b8e5fb}
+    .project-number{position:absolute;right:22px;top:18px;color:#c8ebfc;font-weight:800;font-size:28px;z-index:1}
+    .project-content{position:relative;z-index:2}
+    .project-tag{display:inline-block;color:var(--deep);background:#eaf8ff;padding:5px 9px;border-radius:999px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:13px}
+    .project-card h3{font-size:18px;line-height:1.3;margin-bottom:10px;max-width:85%}
+    .project-card p{font-size:12px;color:var(--muted);margin-bottom:14px}
+    .chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+    .chips span{font-size:9px;font-weight:700;color:#487086;border:1px solid var(--line);background:#fbfeff;padding:5px 8px;border-radius:999px}
+    .skills{background:var(--soft)}
+    .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .skill-group{padding:24px;background:white;border:1px solid var(--line);border-radius:20px}
+    .skill-group h3{font-size:14px;margin-bottom:10px}
+    .mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+    .mini-card{display:flex;gap:15px;align-items:flex-start;padding:20px;background:white;border:1px solid var(--line);border-radius:18px}
+    .mini-icon{width:32px;height:32px;flex:none;border-radius:10px;background:#eaf8ff;color:var(--deep);display:grid;place-items:center}
+    .mini-card h3{font-size:13px;line-height:1.35}
+    .mini-card p{font-size:10px;color:var(--muted);margin-top:3px}
+    .achievements{margin-top:42px}
+    .achievement-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .achievement{padding:18px;border:1px solid var(--line);background:white;border-radius:18px;min-height:130px}
+    .achievement strong{display:block;font-size:18px;color:var(--deep);margin-bottom:7px}
+    .achievement span{display:block;color:var(--muted);font-size:10px;line-height:1.55}
+    .contact{background:#123247;color:white;position:relative;overflow:hidden}
+    .contact::before{content:"";position:absolute;width:450px;height:450px;border-radius:50%;right:-170px;top:-220px;background:rgba(114,200,255,.15)}
+    .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;position:relative;z-index:1}
+    .contact .kicker{color:var(--sky2)}
+    .contact h2{font-size:clamp(32px,4vw,50px);line-height:1.08;letter-spacing:-.04em}
+    .contact p{color:#b9d0de;font-size:13px;margin-top:15px;max-width:570px}
+    .contact-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:25px;backdrop-filter:blur(10px)}
+    .contact-item{display:flex;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px}
+    .contact-item:last-child{border-bottom:0}
+    .contact-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:rgba(114,200,255,.16);color:var(--sky2)}
+    footer{background:#0d2637;color:#8eabbc;padding:22px 0;font-size:10px}
+    footer .footer-inner{display:flex;justify-content:space-between;gap:20px}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.show{opacity:1;transform:none}
+    .documentation-strip{display:flex;gap:12px;overflow-x:auto;padding:14px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin;justify-content:flex-start}
+    .documentation-strip.centered{justify-content:center}
+    .documentation-strip:empty{display:none}
+    .documentation-strip .doc-image{width:220px;min-width:220px;height:150px;object-fit:cover;border-radius:14px;border:1px solid var(--line);cursor:zoom-in;scroll-snap-align:center;background:#eef8fe}
+    .lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(7,24,36,.92)}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:96vw;max-height:92vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 70px rgba(0,0,0,.35)}
+    .lightbox-close,.lightbox-fullscreen{position:absolute;top:18px;border:0;border-radius:999px;background:white;color:#123247;font-weight:800;cursor:pointer}
+    .lightbox-close{right:18px;width:44px;height:44px;font-size:22px}
+    .lightbox-fullscreen{right:72px;padding:12px 16px;font-size:12px}
+    .hero-photo{cursor:zoom-in}
+    @media(max-width:850px){
+      .nav-links{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:white;border-bottom:1px solid var(--line);flex-direction:column}
+      .nav-links.open{display:flex}
+      .menu{display:block}
+      .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+      .hero-photo-wrap{justify-self:center;max-width:330px;order:-1}
+      .hero{padding-top:110px}
+      .section-head{display:block}
+      .section-head p{margin-top:15px}
+      .project-grid,.skills-grid,.mini-grid{grid-template-columns:1fr}
+      .achievement-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:520px){
+      .stats{grid-template-columns:1fr}
+      .card-top{display:block}
+      .date{display:inline-block;margin-top:10px}
+      .achievement-grid{grid-template-columns:1fr}
+      section{padding:75px 0}
+      .hero-actions .btn{width:100%;justify-content:center}
+      footer .footer-inner{display:block}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#home">PORTOFOLIO</a>
+      <button class="menu" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="blob one"></div><div class="blob two"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><i></i> ELECTRICAL AUTOMATION ENGINEERING</div>
+          <h1>Hi, I'm <span>Fita.</span><br>I build things<br>that <span>work.</span></h1>
+          <p class="hero-copy">
+            A recent <b>Electrical Automation Engineering</b> graduate from Institut Teknologi Sepuluh Nopember (ITS),
+            interested in <b>robotics, automation, artificial intelligence, and engineering systems</b>.
+            I enjoy turning technical ideas into practical systems through data, software, hardware, and automation.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore My Projects ↗</a>
+            <a class="btn btn-secondary" href="mailto:fitadwioktaviaits@gmail.com?subject=Hello%20Fita%20—%20Portfolio">Email Me ✉</a>
+            <a class="btn btn-secondary" href="https://wa.me/6281212148282" target="_blank" rel="noopener">WhatsApp ↗</a>
+          </div>
+          <div class="socials">
+            <span>Find me on</span>
+            <a href="https://linkedin.com/in/fita-oktavia/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>3.47</strong><span>GPA / 4.00 · ITS</span></div>
+            <div class="stat"><strong>7+</strong><span>Technical Projects</span></div>
+            <div class="stat"><strong>Robotics &amp; AI</strong><span>Core Interests</span></div>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" src="documentation/hero/Gemini_Generated_Image_mljgt3mljgt3mljg-1797254967945.png" alt="Portrait of Fita Dwi Oktavia">
+          <div class="photo-label">OPEN TO OPPORTUNITIES ✦</div>
         </div>
       </div>
-    </nav>
+    </section>
 
-    <main>
-      <section class="hero" id="home">
-        <div class="blob one"></div>
-        <div class="blob two"></div>
-        <div class="container hero-grid">
-          <div>
-            <div class="eyebrow"><i></i> ELECTRICAL AUTOMATION ENGINEERING</div>
-            <h1>
-              Hi, I'm <span>Fita.</span><br />I build things<br />that
-              <span>work.</span>
-            </h1>
-            <p class="hero-copy">
-              A recent <b>Electrical Automation Engineering</b> graduate from
-              Institut Teknologi Sepuluh Nopember (ITS), interested in
-              <b
-                >robotics, automation, artificial intelligence, and engineering
-                systems</b
-              >. I enjoy turning technical ideas into practical systems through
-              data, software, hardware, and automation.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#projects"
-                >Explore My Projects ↗</a
-              >
-              <a
-                class="btn btn-secondary"
-                href="mailto:fitadwioktaviaits@gmail.com?subject=Hello%20Fita%20—%20Portfolio"
-                >Email Me ✉</a
-              >
-              <a
-                class="btn btn-secondary"
-                href="https://wa.me/6281212148282"
-                target="_blank"
-                rel="noopener"
-                >WhatsApp ↗</a
-              >
-            </div>
-            <div class="socials">
-              <span>Find me on</span>
-              <a
-                href="https://linkedin.com/in/fita-oktavia/"
-                target="_blank"
-                rel="noopener"
-                >LinkedIn ↗</a
-              >
-            </div>
-            <div class="stats">
-              <div class="stat">
-                <strong>3.47</strong><span>GPA / 4.00 · ITS</span>
-              </div>
-              <div class="stat">
-                <strong>7+</strong><span>Technical Projects</span>
-              </div>
-              <div class="stat">
-                <strong>Robotics &amp; AI</strong><span>Core Interests</span>
-              </div>
-            </div>
-          </div>
-          <div class="hero-photo-wrap">
-            <img
-              class="hero-photo"
-              src="documentation/hero/Gemini_Generated_Image_mljgt3mljgt3mljg-1797254967945.png"
-              alt="Portrait of Fita Dwi Oktavia"
-            />
-            <div class="photo-label">OPEN TO OPPORTUNITIES ✦</div>
-          </div>
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">01 — About</div><h2>A little about me.</h2></div>
+          <p>Engineering mindset, hands-on projects, and a curiosity for technology that connects the physical and digital worlds.</p>
         </div>
-      </section>
-
-      <section class="about" id="about">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="kicker">01 — About</div>
-              <h2>A little about me.</h2>
-            </div>
+        <div class="about-grid">
+          <div class="about-box reveal">
+            <h3>Profile</h3>
             <p>
-              Engineering mindset, hands-on projects, and a curiosity for
-              technology that connects the physical and digital worlds.
+              A recent graduate of Institut Teknologi Sepuluh Nopember (ITS) with a degree in Electrical Automation Engineering.
+              Experienced in technical projects involving industrial data acquisition, monitoring systems, network infrastructure,
+              web development, computer vision, and robotics.
             </p>
-          </div>
-          <div class="about-grid">
-            <div class="about-box reveal">
-              <h3>Profile</h3>
-              <p>
-                A recent graduate of Institut Teknologi Sepuluh Nopember (ITS)
-                with a degree in Electrical Automation Engineering. Experienced
-                in technical projects involving industrial data acquisition,
-                monitoring systems, network infrastructure, web development,
-                computer vision, and robotics.
-              </p>
-              <div class="education">
-                <strong>Institut Teknologi Sepuluh Nopember — Surabaya</strong>
-                <span
-                  >Undergraduate in Electrical Automation Engineering · Aug 2022
-                  – Aug 2026 · GPA 3.47/4.00</span
-                >
-              </div>
-              <div class="education">
-                <strong>SMA Negeri 1 Kedungpring — Lamongan</strong>
-                <span
-                  >High School Diploma in Math and Sciences · Jul 2019 – Jun
-                  2022</span
-                >
-              </div>
+            <div class="education">
+              <strong>Institut Teknologi Sepuluh Nopember — Surabaya</strong>
+              <span>Undergraduate in Electrical Automation Engineering · Aug 2022 – Aug 2026 · GPA 3.47/4.00</span>
             </div>
-            <div class="about-box reveal">
-              <h3>What I bring</h3>
-              <p>
-                Strong problem-solving, critical thinking, teamwork, and project
-                coordination skills, with the ability to work effectively both
-                independently and in a team.
-              </p>
-              <div class="chips" style="margin-top: 20px">
-                <span>Robotics</span><span>Automation</span
-                ><span>Artificial Intelligence</span>
-                <span>Industrial Data</span><span>Network Engineering</span
-                ><span>Web Development</span>
-              </div>
+            <div class="education">
+              <strong>SMA Negeri 1 Kedungpring — Lamongan</strong>
+              <span>High School Diploma in Math and Sciences · Jul 2019 – Jun 2022</span>
             </div>
           </div>
-        </div>
-        <div class="documentation-strip" data-folder="about"></div>
-      </section>
-
-      <section id="experience">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="kicker">02 — Experience</div>
-              <h2>Where I've worked.</h2>
-            </div>
+          <div class="about-box reveal">
+            <h3>What I bring</h3>
             <p>
-              Hands-on experience across industrial operations, network
-              engineering, data acquisition, and robotics education.
+              Strong problem-solving, critical thinking, teamwork, and project coordination skills, with the ability to work
+              effectively both independently and in a team.
             </p>
-          </div>
-          <div class="timeline">
-            <article class="timeline-item reveal">
-              <div class="timeline-dot">⚙️</div>
-              <div class="experience-card">
-                <div class="card-top">
-                  <div>
-                    <h3>PT. Bintang Toedjoe (Kalbe Group)</h3>
-                    <p class="role">Operational Technology — Internship</p>
-                  </div>
-                  <span class="date">Feb 2026 – Jul 2026</span>
-                </div>
-                <span class="location">Jakarta, Indonesia</span>
-                <ul>
-                  <li>
-                    Assisted in industrial data acquisition from production
-                    machines to support online HMI/dashboard visualization using
-                    Waintek.
-                  </li>
-                  <li>
-                    Integrated machine data flow using Node-RED and PostgreSQL
-                    to enable structured data storage and easier access for
-                    monitoring purposes.
-                  </li>
-                  <li>
-                    Developed a web-based dashboard using Go to collect,
-                    display, and provide production-related data access for QC
-                    and non-IT teams without direct database access.
-                  </li>
-                  <li>
-                    Supported the development of a production batch tracking
-                    application by connecting spreadsheet-based input with the
-                    application interface to reduce duplicate data entry.
-                  </li>
-                </ul>
-                <div class="documentation-strip" data-folder="experience"></div>
-              </div>
-            </article>
-            <article class="timeline-item reveal">
-              <div class="timeline-dot">🌐</div>
-              <div class="experience-card">
-                <div class="card-top">
-                  <div>
-                    <h3>NTT DATA</h3>
-                    <p class="role">
-                      Network Engineering Division — Internship
-                    </p>
-                  </div>
-                  <span class="date">Feb 2025 – Feb 2026</span>
-                </div>
-                <span class="location">Jakarta, Indonesia</span>
-                <ul>
-                  <li>
-                    Supported staging, upgrade, downgrade, checking, and
-                    preventive maintenance activities for network devices such
-                    as switches, servers, and related infrastructure equipment.
-                  </li>
-                  <li>
-                    Developed a warehouse management system for spare-part
-                    inventory, including item tracking, inbound/outbound
-                    records, staging status, schedule reminders, and WhatsApp
-                    reminder notifications.
-                  </li>
-                  <li>
-                    Built an SNMP-based switch monitoring dashboard to display
-                    device status, network parameters, and alert conditions,
-                    with automated alert notifications for faster issue
-                    response.
-                  </li>
-                </ul>
-                <div class="documentation-strip" data-folder="experience"></div>
-              </div>
-            </article>
-            <article class="timeline-item reveal">
-              <div class="timeline-dot">🤖</div>
-              <div class="experience-card">
-                <div class="card-top">
-                  <div>
-                    <h3>ROBOKidz Computer and Robotics Learning Center</h3>
-                    <p class="role">Education Training — Contract</p>
-                  </div>
-                  <span class="date">Sep 2022 – Nov 2023</span>
-                </div>
-                <span class="location">Surabaya, Indonesia</span>
-                <ul>
-                  <li>
-                    Delivered LEGO Mindstorms EV3 robotics training for high
-                    school students at SMAN 2 Sidoarjo and SMK 1 Pungging.
-                  </li>
-                  <li>
-                    Taught basic robot programming, sensor usage, and hands-on
-                    STEM activities.
-                  </li>
-                  <li>
-                    Prepared learning materials and guided students in building
-                    and testing EV3 robots.
-                  </li>
-                </ul>
-                <div class="documentation-strip" data-folder="experience"></div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="projects" id="projects">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="kicker">03 — Projects</div>
-              <h2>Things I've built.</h2>
-            </div>
-            <p>
-              Selected technical projects spanning AI, computer vision,
-              industrial automation, networking, IoT, and software.
-            </p>
-          </div>
-          <div class="project-grid">
-            <article class="project-card reveal">
-              <div class="project-number">01</div>
-              <div class="project-content">
-                <span class="project-tag">Industrial Automation</span>
-                <h3>Industrial Andon System Data Acquisition</h3>
-                <p>
-                  Data acquisition and monitoring support for production
-                  machines, online HMI visualization, structured storage, and
-                  real-time monitoring.
-                </p>
-                <div class="chips">
-                  <span>Node-RED</span><span>PostgreSQL</span><span>HMI</span
-                  ><span>Data Acquisition</span>
-                </div>
-                <ul class="project-bullets">
-                  <li>
-                    Supported data acquisition from production machines for
-                    Andon System monitoring and online HMI visualization.
-                  </li>
-                  <li>
-                    Integrated machine data into Node-RED and PostgreSQL for
-                    structured data storage and real-time monitoring.
-                  </li>
-                  <li>
-                    Supported development of an online dashboard for machine
-                    status, production signals, and operational data.
-                  </li>
-                </ul>
-              </div>
-              <div class="documentation-strip" data-folder="project"></div>
-            </article>
-            <article class="project-card reveal">
-              <div class="project-number">02</div>
-              <div class="project-content">
-                <span class="project-tag">Network Engineering</span>
-                <h3>Juniper Switch Device Monitoring</h3>
-                <p>
-                  Network monitoring dashboard with automated alert
-                  notifications for Juniper switch infrastructure.
-                </p>
-                <div class="chips">
-                  <span>SNMP</span><span>Syslog</span><span>Juniper</span
-                  ><span>Dashboard</span><span>WhatsApp</span>
-                </div>
-                <ul class="project-bullets">
-                  <li>
-                    Collected Juniper switch data using Syslog and SNMP
-                    protocols.
-                  </li>
-                  <li>
-                    Built a web-based dashboard to visualize switch status,
-                    network parameters, and alert conditions.
-                  </li>
-                  <li>
-                    Implemented automated WhatsApp alert notifications to
-                    support faster response to network issues.
-                  </li>
-                </ul>
-              </div>
-              <div class="documentation-strip" data-folder="project"></div>
-            </article>
-            <article class="project-card reveal">
-              <div class="project-number">03</div>
-              <div class="project-content">
-                <span class="project-tag">Web Development</span>
-                <h3>Inventory Warehouse Management System</h3>
-                <p>
-                  Internal warehouse system for managing network spare-part
-                  inventory and operational reminders.
-                </p>
-                <div class="chips">
-                  <span>Web</span><span>Inventory</span
-                  ><span>WhatsApp Notification</span>
-                </div>
-                <ul class="project-bullets">
-                  <li>
-                    Developed a web-based warehouse management system for
-                    network spare-part inventory.
-                  </li>
-                  <li>
-                    Built item tracking, inbound/outbound records, stock
-                    monitoring, and staging-status features.
-                  </li>
-                  <li>
-                    Integrated WhatsApp reminder notifications to improve
-                    coordination and reduce missed operational tasks.
-                  </li>
-                </ul>
-              </div>
-              <div class="documentation-strip" data-folder="project"></div>
-            </article>
-            <article class="project-card reveal">
-              <div class="project-number">04</div>
-              <div class="project-content">
-                <span class="project-tag">AI / Computer Vision</span>
-                <h3>Deep Learning-Based Automatic Waste Sorting</h3>
-                <p>
-                  YOLO-based object detection integrated with Raspberry Pi and
-                  actuators for automatic burnable/non-burnable waste sorting.
-                </p>
-                <div class="chips">
-                  <span>YOLO</span><span>Raspberry Pi</span><span>DC Motor</span
-                  ><span>Relay</span>
-                </div>
-                <ul class="project-bullets">
-                  <li>
-                    Developed and trained a YOLO-based object detection model to
-                    classify burnable and non-burnable waste.
-                  </li>
-                  <li>
-                    Integrated the detection model with Raspberry Pi, DC motor,
-                    and relay modules for automatic waste sorting.
-                  </li>
-                  <li>
-                    Implemented automatic control logic and conducted system
-                    testing to evaluate detection and sorting performance.
-                  </li>
-                </ul>
-              </div>
-              <div class="documentation-strip" data-folder="project"></div>
-            </article>
-            <article class="project-card reveal">
-              <div class="project-number">05</div>
-              <div class="project-content">
-                <span class="project-tag">Data Acquisition</span>
-                <h3>Sensor Data Acquisition &amp; Monitoring Application</h3>
-                <p>
-                  C# desktop application for collecting, storing, and monitoring
-                  sensor measurements from civil engineering test equipment.
-                </p>
-                <div class="chips">
-                  <span>C#</span><span>Visual Studio</span><span>MySQL</span
-                  ><span>PLC</span><span>Advantech</span>
-                </div>
-                <ul class="project-bullets">
-                  <li>
-                    Developed a C# desktop application using Visual Studio for
-                    sensor data acquisition and monitoring.
-                  </li>
-                  <li>
-                    Integrated Zemic load cell and Autonics ENC-1-3-T-24 rotary
-                    encoder with Remote I/O M31-AAAX440G / Advantech USB-4716
-                    and PLC.
-                  </li>
-                  <li>
-                    Stored sensor data in MySQL for monitoring, documentation,
-                    and data analysis.
-                  </li>
-                </ul>
-              </div>
-              <div class="documentation-strip" data-folder="project"></div>
-            </article>
-            <article class="project-card reveal">
-              <div class="project-number">06</div>
-              <div class="project-content">
-                <span class="project-tag">AI / Computer Vision</span>
-                <h3>YOLO-Based Shrimp Seed Detection &amp; Counting</h3>
-                <p>
-                  Image-based shrimp seed detection and counting using a camera
-                  and a YOLO object detection model.
-                </p>
-                <div class="chips">
-                  <span>YOLO</span><span>Computer Vision</span
-                  ><span>Camera</span>
-                </div>
-                <ul class="project-bullets">
-                  <li>
-                    Developed and trained a YOLO-based object detection model to
-                    detect and count shrimp seeds.
-                  </li>
-                  <li>
-                    Integrated camera input with the YOLO model for image-based
-                    detection.
-                  </li>
-                  <li>
-                    Conducted model testing to evaluate detection accuracy and
-                    counting performance.
-                  </li>
-                </ul>
-              </div>
-              <div class="documentation-strip" data-folder="project"></div>
-            </article>
-            <article class="project-card reveal">
-              <div class="project-number">07</div>
-              <div class="project-content">
-                <span class="project-tag">IoT / Automation</span>
-                <h3>IoT-Based Smart Vertical Garden</h3>
-                <p>
-                  Smart vertical garden prototype combining environmental
-                  sensing with automated plant watering.
-                </p>
-                <div class="chips">
-                  <span>DHT22</span><span>Humidity</span><span>pH Sensor</span
-                  ><span>Motor Control</span>
-                </div>
-                <ul class="project-bullets">
-                  <li>
-                    Designed a 3D prototype for a smart vertical garden system.
-                  </li>
-                  <li>
-                    Integrated humidity, pH, and DHT22 sensors for environmental
-                    monitoring.
-                  </li>
-                  <li>
-                    Implemented motor sprayer control to support automated plant
-                    watering.
-                  </li>
-                </ul>
-              </div>
-              <div class="documentation-strip" data-folder="project"></div>
-            </article>
-            <article class="project-card reveal">
-              <div class="project-number">08</div>
-              <div class="project-content">
-                <span class="project-tag">Kategori Baru</span>
-                <h3>Nama Project Baru</h3>
-                <p>Deskripsi singkat project.</p>
-                <div class="chips"><span>Teknologi</span></div>
-                <ul class="project-bullets">
-                  <li>Deskripsi pencapaian atau hasil project.</li>
-                </ul>
-              </div>
-              <div class="documentation-strip" data-folder="project"></div>
-            </article>
-            <article class="project-card reveal">
-              <div class="project-number">09</div>
-              <div class="project-content">
-                <span class="project-tag">Kategori Baru</span>
-                <h3>Nama Project Baru</h3>
-                <p>Deskripsi singkat project.</p>
-                <div class="chips"><span>Teknologi</span></div>
-                <ul class="project-bullets">
-                  <li>Deskripsi pencapaian atau hasil project.</li>
-                </ul>
-              </div>
-              <div class="documentation-strip" data-folder="project"></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="skills" id="skills">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="kicker">04 — Skills</div>
-              <h2>My toolskill.</h2>
-            </div>
-            <p>
-              A mix of engineering fundamentals, software development,
-              networking, data acquisition, and AI capabilities.
-            </p>
-          </div>
-          <div class="skills-grid">
-            <div class="skill-group reveal">
-              <h3>Network &amp; Infrastructure</h3>
-              <div class="chips">
-                <span>Network Installation &amp; Configuration</span
-                ><span>Routing</span><span>Switching</span
-                ><span>Subnetting</span><span>Cisco IOS &amp; NX-OS</span
-                ><span>Juniper Junos OS</span>
-              </div>
-            </div>
-            <div class="skill-group reveal">
-              <h3>Automation &amp; Data Acquisition</h3>
-              <div class="chips">
-                <span>Function Block Language</span
-                ><span>Electrical Wiring &amp; Diagram</span
-                ><span>Advantech</span><span>Remote I/O</span
-                ><span>Waintek</span>
-              </div>
-            </div>
-            <div class="skill-group reveal">
-              <h3>AI &amp; Machine Learning</h3>
-              <div class="chips"><span>YOLO</span><span>LSTM</span></div>
-            </div>
-            <div class="skill-group reveal">
-              <h3>Web &amp; Software</h3>
-              <div class="chips">
-                <span>HTML</span><span>CSS</span><span>PHP</span
-                ><span>Bootstrap</span><span>Flask</span><span>Go</span
-                ><span>Next.js</span><span>.NET</span><span>C#</span
-                ><span>VB.NET</span>
-              </div>
-            </div>
-            <div class="skill-group reveal">
-              <h3>Data &amp; Integration</h3>
-              <div class="chips">
-                <span>PostgreSQL</span><span>MySQL</span><span>phpMyAdmin</span
-                ><span>Node-RED</span><span>MQTT</span>
-              </div>
-            </div>
-            <div class="skill-group reveal">
-              <h3>Professional</h3>
-              <div class="chips">
-                <span>Microsoft Office</span><span>Problem Solving</span
-                ><span>Project Management</span><span>Communication</span
-                ><span>Teamwork</span><span>Independent Work</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="achievements">
-            <div class="kicker">05 — Achievements</div>
-            <h2 style="font-size: 30px; margin-bottom: 20px">
-              Milestones worth mentioning.
-            </h2>
-            <div class="achievement-grid">
-              <div class="achievement reveal">
-                <strong>2nd Place</strong
-                ><span
-                  >Energy and Environment Category — InspireXSummitFest
-                  2025</span
-                >
-                <div
-                  class="documentation-strip"
-                  data-folder="achievement"
-                ></div>
-              </div>
-              <div class="achievement reveal">
-                <strong>2nd Place</strong
-                ><span
-                  >INJECTION Science Project &amp; Innovation 2025 — ITS
-                  University</span
-                >
-                <div
-                  class="documentation-strip"
-                  data-folder="achievement"
-                ></div>
-              </div>
-              <div class="achievement reveal">
-                <strong>1st Place</strong
-                ><span
-                  >Lomba Karya Tulis Ilmiah Nasional (LKTIN) 2025 — Polines
-                  Weekend Technology (PWT)</span
-                >
-                <div
-                  class="documentation-strip"
-                  data-folder="achievement"
-                ></div>
-              </div>
-              <div class="achievement reveal">
-                <strong>2nd Place</strong
-                ><span
-                  >Paper and Poster Competition IEEE 2024 — ISTTS
-                  University</span
-                >
-                <div
-                  class="documentation-strip"
-                  data-folder="achievement"
-                ></div>
-              </div>
-              <div class="achievement reveal">
-                <strong>Top 10</strong
-                ><span>Pitching in Wirausaha Merdeka ITS 2023</span>
-                <div
-                  class="documentation-strip"
-                  data-folder="achievement"
-                ></div>
-              </div>
+            <div class="chips" style="margin-top:20px">
+              <span>Robotics</span><span>Automation</span><span>Artificial Intelligence</span>
+              <span>Industrial Data</span><span>Network Engineering</span><span>Web Development</span>
             </div>
           </div>
         </div>
-      </section>
-
-      <section class="about" id="organizations">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="kicker">06 — Beyond Projects</div>
-              <h2>Organizations &amp; committees.</h2>
-            </div>
-            <p>
-              Experiences that shaped communication, leadership, event
-              coordination, technical judging, and entrepreneurship.
-            </p>
-          </div>
-          <div class="mini-grid">
-            <div class="mini-card reveal">
-              <div class="mini-icon">✦</div>
-              <div>
-                <h3>
-                  Cyber Physical Industrial and Robotic Automation Laboratory
-                </h3>
-                <p>Member · Aug 2022 – Dec 2024</p>
-              </div>
-            </div>
-            <div class="mini-card reveal">
-              <div class="mini-icon">✦</div>
-              <div>
-                <h3>ITS Material Advantage SC</h3>
-                <p>Member · Feb 2024 – Dec 2024</p>
-              </div>
-            </div>
-            <div class="mini-card reveal">
-              <div class="mini-icon">✦</div>
-              <div>
-                <h3>World Robot Olympiad – Indonesia</h3>
-                <p>Assistant Judge, Entry Level Category · Aug 2023</p>
-              </div>
-            </div>
-            <div class="mini-card reveal">
-              <div class="mini-icon">✦</div>
-              <div>
-                <h3>
-                  Project Management Challenges – Project Management Institute
-                </h3>
-                <p>Liaison Officer · Jun 2023</p>
-              </div>
-            </div>
-            <div class="mini-card reveal">
-              <div class="mini-icon">✦</div>
-              <div>
-                <h3>Wirausaha Kampus Merdeka (WMK) – Kampus Merdeka</h3>
-                <p>CTO of Team · Aug – Dec 2023</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="contact" id="contact">
-        <div class="container contact-grid">
-          <div>
-            <div class="kicker">07 — Contact</div>
-            <h2>Have a project,<br />role, or idea?</h2>
-            <p>
-              I'm open to opportunities where I can contribute to robotics,
-              automation, AI, industrial technology, networking, or engineering
-              projects.
-            </p>
-            <div class="hero-actions">
-              <a
-                class="btn btn-primary"
-                href="mailto:fitadwioktaviaits@gmail.com?subject=Opportunity%20for%20Fita%20Dwi%20Oktavia"
-                >Start a Conversation ✉</a
-              >
-              <a
-                class="btn btn-secondary"
-                href="https://wa.me/6281212148282"
-                target="_blank"
-                rel="noopener"
-                >Chat on WhatsApp ↗</a
-              >
-            </div>
-          </div>
-          <div class="contact-card">
-            <a class="contact-item" href="mailto:fitadwioktaviaits@gmail.com">
-              <span class="contact-icon">✉</span
-              ><span>fitadwioktaviaits@gmail.com</span>
-            </a>
-            <a
-              class="contact-item"
-              href="https://wa.me/6281212148282"
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="contact-icon">◉</span
-              ><span>081212148282 · WhatsApp</span>
-            </a>
-            <a
-              class="contact-item"
-              href="https://linkedin.com/in/fita-oktavia/"
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="contact-icon">in</span
-              ><span>linkedin.com/in/fita-oktavia/</span>
-            </a>
-            <div class="contact-item">
-              <span class="contact-icon">⌖</span><span>Jakarta, Indonesia</span>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container footer-inner">
-        <span
-          >© <span id="year"></span> Fita Dwi Oktavia. Built with curiosity
-          &amp; code.</span
-        >
-        <span>Electrical Automation · AI · Robotics · Engineering</span>
       </div>
-    </footer>
+    <div class="documentation-strip" data-folder="about"></div></section>
 
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) entry.target.classList.add("show");
-          });
-        },
-        { threshold: 0.08 },
-      );
-      document
-        .querySelectorAll(".reveal")
-        .forEach((el) => observer.observe(el));
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">02 — Experience</div><h2>Where I've worked.</h2></div>
+          <p>Hands-on experience across industrial operations, network engineering, data acquisition, and robotics education.</p>
+        </div>
+        <div class="timeline"><article class="timeline-item reveal">
+      <div class="timeline-dot">⚙️</div>
+      <div class="experience-card">
+        <div class="card-top">
+          <div>
+            <h3>PT. Bintang Toedjoe (Kalbe Group)</h3>
+            <p class="role">Operational Technology — Internship</p>
+          </div>
+          <span class="date">Feb 2026 – Jul 2026</span>
+        </div>
+        <span class="location">Jakarta, Indonesia</span>
+        <ul><li>Assisted in industrial data acquisition from production machines to support online HMI/dashboard visualization using Waintek.</li><li>Integrated machine data flow using Node-RED and PostgreSQL to enable structured data storage and easier access for monitoring purposes.</li><li>Developed a web-based dashboard using Go to collect, display, and provide production-related data access for QC and non-IT teams without direct database access.</li><li>Supported the development of a production batch tracking application by connecting spreadsheet-based input with the application interface to reduce duplicate data entry.</li></ul>
+      <div class="documentation-strip" data-folder="experience"></div></div>
+    </article>
+<article class="timeline-item reveal">
+      <div class="timeline-dot">🌐</div>
+      <div class="experience-card">
+        <div class="card-top">
+          <div>
+            <h3>NTT DATA</h3>
+            <p class="role">Network Engineering Division — Internship</p>
+          </div>
+          <span class="date">Feb 2025 – Feb 2026</span>
+        </div>
+        <span class="location">Jakarta, Indonesia</span>
+        <ul><li>Supported staging, upgrade, downgrade, checking, and preventive maintenance activities for network devices such as switches, servers, and related infrastructure equipment.</li><li>Developed a warehouse management system for spare-part inventory, including item tracking, inbound/outbound records, staging status, schedule reminders, and WhatsApp reminder notifications.</li><li>Built an SNMP-based switch monitoring dashboard to display device status, network parameters, and alert conditions, with automated alert notifications for faster issue response.</li></ul>
+      <div class="documentation-strip" data-folder="experience"></div></div>
+    </article>
+<article class="timeline-item reveal">
+      <div class="timeline-dot">🤖</div>
+      <div class="experience-card">
+        <div class="card-top">
+          <div>
+            <h3>ROBOKidz Computer and Robotics Learning Center</h3>
+            <p class="role">Education Training — Contract</p>
+          </div>
+          <span class="date">Sep 2022 – Nov 2023</span>
+        </div>
+        <span class="location">Surabaya, Indonesia</span>
+        <ul><li>Delivered LEGO Mindstorms EV3 robotics training for high school students at SMAN 2 Sidoarjo and SMK 1 Pungging.</li><li>Taught basic robot programming, sensor usage, and hands-on STEM activities.</li><li>Prepared learning materials and guided students in building and testing EV3 robots.</li></ul>
+      <div class="documentation-strip" data-folder="experience"></div></div>
+    </article></div>
+      </div>
+    </section>
 
-      const lightbox = document.createElement("div");
-      lightbox.className = "lightbox";
-      lightbox.innerHTML =
-        '<button class="lightbox-close" type="button" aria-label="Close">&times;</button><button class="lightbox-fullscreen" type="button">Full screen</button><img alt="">';
-      document.body.appendChild(lightbox);
-      const lightboxImage = lightbox.querySelector("img");
-      const closeLightbox = () => lightbox.classList.remove("open");
-      lightbox
-        .querySelector(".lightbox-close")
-        .addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (event) => {
-        if (event.target === lightbox) closeLightbox();
-      });
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") closeLightbox();
-      });
-      lightbox
-        .querySelector(".lightbox-fullscreen")
-        .addEventListener("click", () => {
-          const target = lightbox.requestFullscreen ? lightbox : lightboxImage;
-          if (target.requestFullscreen) target.requestFullscreen();
-        });
-      document.querySelectorAll(".doc-image, .hero-photo").forEach((image) => {
-        image.classList.add("lightbox-trigger");
-        image.addEventListener("click", () => {
-          lightboxImage.src = image.currentSrc || image.src;
-          lightbox.classList.add("open");
-        });
-      });
-      document.querySelectorAll(".documentation-strip").forEach((strip) => {
-        if (strip.querySelectorAll(".doc-image").length <= 4)
-          strip.classList.add("centered");
-      });
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">03 — Projects</div><h2>Things I've built.</h2></div>
+          <p>Selected technical projects spanning AI, computer vision, industrial automation, networking, IoT, and software.</p>
+        </div>
+        <div class="project-grid"><article class="project-card reveal">
+      <div class="project-number">01</div>
+      <div class="project-content">
+        <span class="project-tag">Industrial Automation</span>
+        <h3>Industrial Andon System Data Acquisition</h3>
+        <p>Data acquisition and monitoring support for production machines, online HMI visualization, structured storage, and real-time monitoring.</p>
+        <div class="chips"><span>Node-RED</span><span>PostgreSQL</span><span>HMI</span><span>Data Acquisition</span></div>
+        <ul class="project-bullets"><li>Supported data acquisition from production machines for Andon System monitoring and online HMI visualization.</li><li>Integrated machine data into Node-RED and PostgreSQL for structured data storage and real-time monitoring.</li><li>Supported development of an online dashboard for machine status, production signals, and operational data.</li></ul>
+      </div>
+    <div class="documentation-strip" data-folder="project"></div></article>
+<article class="project-card reveal">
+      <div class="project-number">02</div>
+      <div class="project-content">
+        <span class="project-tag">Network Engineering</span>
+        <h3>Juniper Switch Device Monitoring</h3>
+        <p>Network monitoring dashboard with automated alert notifications for Juniper switch infrastructure.</p>
+        <div class="chips"><span>SNMP</span><span>Syslog</span><span>Juniper</span><span>Dashboard</span><span>WhatsApp</span></div>
+        <ul class="project-bullets"><li>Collected Juniper switch data using Syslog and SNMP protocols.</li><li>Built a web-based dashboard to visualize switch status, network parameters, and alert conditions.</li><li>Implemented automated WhatsApp alert notifications to support faster response to network issues.</li></ul>
+      </div>
+    <div class="documentation-strip" data-folder="project"></div></article>
+<article class="project-card reveal">
+      <div class="project-number">03</div>
+      <div class="project-content">
+        <span class="project-tag">Web Development</span>
+        <h3>Inventory Warehouse Management System</h3>
+        <p>Internal warehouse system for managing network spare-part inventory and operational reminders.</p>
+        <div class="chips"><span>Web</span><span>Inventory</span><span>WhatsApp Notification</span></div>
+        <ul class="project-bullets"><li>Developed a web-based warehouse management system for network spare-part inventory.</li><li>Built item tracking, inbound/outbound records, stock monitoring, and staging-status features.</li><li>Integrated WhatsApp reminder notifications to improve coordination and reduce missed operational tasks.</li></ul>
+      </div>
+    <div class="documentation-strip" data-folder="project"></div></article>
+<article class="project-card reveal">
+      <div class="project-number">04</div>
+      <div class="project-content">
+        <span class="project-tag">AI / Computer Vision</span>
+        <h3>Deep Learning-Based Automatic Waste Sorting</h3>
+        <p>YOLO-based object detection integrated with Raspberry Pi and actuators for automatic burnable/non-burnable waste sorting.</p>
+        <div class="chips"><span>YOLO</span><span>Raspberry Pi</span><span>DC Motor</span><span>Relay</span></div>
+        <ul class="project-bullets"><li>Developed and trained a YOLO-based object detection model to classify burnable and non-burnable waste.</li><li>Integrated the detection model with Raspberry Pi, DC motor, and relay modules for automatic waste sorting.</li><li>Implemented automatic control logic and conducted system testing to evaluate detection and sorting performance.</li></ul>
+      </div>
+    <div class="documentation-strip" data-folder="project"></div></article>
+<article class="project-card reveal">
+      <div class="project-number">05</div>
+      <div class="project-content">
+        <span class="project-tag">Data Acquisition</span>
+        <h3>Sensor Data Acquisition &amp; Monitoring Application</h3>
+        <p>C# desktop application for collecting, storing, and monitoring sensor measurements from civil engineering test equipment.</p>
+        <div class="chips"><span>C#</span><span>Visual Studio</span><span>MySQL</span><span>PLC</span><span>Advantech</span></div>
+        <ul class="project-bullets"><li>Developed a C# desktop application using Visual Studio for sensor data acquisition and monitoring.</li><li>Integrated Zemic load cell and Autonics ENC-1-3-T-24 rotary encoder with Remote I/O M31-AAAX440G / Advantech USB-4716 and PLC.</li><li>Stored sensor data in MySQL for monitoring, documentation, and data analysis.</li></ul>
+      </div>
+    <div class="documentation-strip" data-folder="project"></div></article>
+<article class="project-card reveal">
+      <div class="project-number">06</div>
+      <div class="project-content">
+        <span class="project-tag">AI / Computer Vision</span>
+        <h3>YOLO-Based Shrimp Seed Detection &amp; Counting</h3>
+        <p>Image-based shrimp seed detection and counting using a camera and a YOLO object detection model.</p>
+        <div class="chips"><span>YOLO</span><span>Computer Vision</span><span>Camera</span></div>
+        <ul class="project-bullets"><li>Developed and trained a YOLO-based object detection model to detect and count shrimp seeds.</li><li>Integrated camera input with the YOLO model for image-based detection.</li><li>Conducted model testing to evaluate detection accuracy and counting performance.</li></ul>
+      </div>
+    <div class="documentation-strip" data-folder="project"></div></article>
+<article class="project-card reveal">
+      <div class="project-number">07</div>
+      <div class="project-content">
+        <span class="project-tag">IoT / Automation</span>
+        <h3>IoT-Based Smart Vertical Garden</h3>
+        <p>Smart vertical garden prototype combining environmental sensing with automated plant watering.</p>
+        <div class="chips"><span>DHT22</span><span>Humidity</span><span>pH Sensor</span><span>Motor Control</span></div>
+        <ul class="project-bullets"><li>Designed a 3D prototype for a smart vertical garden system.</li><li>Integrated humidity, pH, and DHT22 sensors for environmental monitoring.</li><li>Implemented motor sprayer control to support automated plant watering.</li></ul>
+      </div>
+    <div class="documentation-strip" data-folder="project"></div></article><article class="project-card reveal"><div class="project-number">08</div><div class="project-content"><span class="project-tag">Kategori Baru</span><h3>Nama Project Baru</h3><p>Deskripsi singkat project.</p><div class="chips"><span>Teknologi</span></div><ul class="project-bullets"><li>Deskripsi pencapaian atau hasil project.</li></ul></div><div class="documentation-strip" data-folder="project"></div></article><article class="project-card reveal"><div class="project-number">09</div><div class="project-content"><span class="project-tag">Kategori Baru</span><h3>Nama Project Baru</h3><p>Deskripsi singkat project.</p><div class="chips"><span>Teknologi</span></div><ul class="project-bullets"><li>Deskripsi pencapaian atau hasil project.</li></ul></div><div class="documentation-strip" data-folder="project"></div></article></div>
+      </div>
+    </section>
 
-      document.querySelectorAll(".nav-links a").forEach((a) => {
-        a.addEventListener("click", () =>
-          document.querySelector(".nav-links").classList.remove("open"),
-        );
+    <section class="skills" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">04 — Skills</div><h2>My toolskill.</h2></div>
+          <p>A mix of engineering fundamentals, software development, networking, data acquisition, and AI capabilities.</p>
+        </div>
+        <div class="skills-grid"><div class="skill-group reveal">
+      <h3>Network &amp; Infrastructure</h3>
+      <div class="chips"><span>Network Installation &amp; Configuration</span><span>Routing</span><span>Switching</span><span>Subnetting</span><span>Cisco IOS &amp; NX-OS</span><span>Juniper Junos OS</span></div>
+    </div>
+<div class="skill-group reveal">
+      <h3>Automation &amp; Data Acquisition</h3>
+      <div class="chips"><span>Function Block Language</span><span>Electrical Wiring &amp; Diagram</span><span>Advantech</span><span>Remote I/O</span><span>Waintek</span></div>
+    </div>
+<div class="skill-group reveal">
+      <h3>AI &amp; Machine Learning</h3>
+      <div class="chips"><span>YOLO</span><span>LSTM</span></div>
+    </div>
+<div class="skill-group reveal">
+      <h3>Web &amp; Software</h3>
+      <div class="chips"><span>HTML</span><span>CSS</span><span>PHP</span><span>Bootstrap</span><span>Flask</span><span>Go</span><span>Next.js</span><span>.NET</span><span>C#</span><span>VB.NET</span></div>
+    </div>
+<div class="skill-group reveal">
+      <h3>Data &amp; Integration</h3>
+      <div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>phpMyAdmin</span><span>Node-RED</span><span>MQTT</span></div>
+    </div>
+<div class="skill-group reveal">
+      <h3>Professional</h3>
+      <div class="chips"><span>Microsoft Office</span><span>Problem Solving</span><span>Project Management</span><span>Communication</span><span>Teamwork</span><span>Independent Work</span></div>
+    </div></div>
+
+        <div class="achievements">
+          <div class="kicker">05 — Achievements</div>
+          <h2 style="font-size:30px;margin-bottom:20px">Milestones worth mentioning.</h2>
+          <div class="achievement-grid"><div class="achievement reveal"><strong>2nd Place</strong><span>Energy and Environment Category — InspireXSummitFest 2025</span><div class="documentation-strip" data-folder="achievement"></div></div>
+<div class="achievement reveal"><strong>2nd Place</strong><span>INJECTION Science Project &amp; Innovation 2025 — ITS University</span><div class="documentation-strip" data-folder="achievement"></div></div>
+<div class="achievement reveal"><strong>1st Place</strong><span>Lomba Karya Tulis Ilmiah Nasional (LKTIN) 2025 — Polines Weekend Technology (PWT)</span><div class="documentation-strip" data-folder="achievement"></div></div>
+<div class="achievement reveal"><strong>2nd Place</strong><span>Paper and Poster Competition IEEE 2024 — ISTTS University</span><div class="documentation-strip" data-folder="achievement"></div></div>
+<div class="achievement reveal"><strong>Top 10</strong><span>Pitching in Wirausaha Merdeka ITS 2023</span><div class="documentation-strip" data-folder="achievement"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="organizations">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">06 — Beyond Projects</div><h2>Organizations &amp; committees.</h2></div>
+          <p>Experiences that shaped communication, leadership, event coordination, technical judging, and entrepreneurship.</p>
+        </div>
+        <div class="mini-grid"><div class="mini-card reveal">
+      <div class="mini-icon">✦</div>
+      <div><h3>Cyber Physical Industrial and Robotic Automation Laboratory</h3><p>Member · Aug 2022 – Dec 2024</p></div>
+    </div>
+<div class="mini-card reveal">
+      <div class="mini-icon">✦</div>
+      <div><h3>ITS Material Advantage SC</h3><p>Member · Feb 2024 – Dec 2024</p></div>
+    </div>
+<div class="mini-card reveal">
+      <div class="mini-icon">✦</div>
+      <div><h3>World Robot Olympiad – Indonesia</h3><p>Assistant Judge, Entry Level Category · Aug 2023</p></div>
+    </div>
+<div class="mini-card reveal">
+      <div class="mini-icon">✦</div>
+      <div><h3>Project Management Challenges – Project Management Institute</h3><p>Liaison Officer · Jun 2023</p></div>
+    </div>
+<div class="mini-card reveal">
+      <div class="mini-icon">✦</div>
+      <div><h3>Wirausaha Kampus Merdeka (WMK) – Kampus Merdeka</h3><p>CTO of Team · Aug – Dec 2023</p></div>
+    </div></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="kicker">07 — Contact</div>
+          <h2>Have a project,<br>role, or idea?</h2>
+          <p>I'm open to opportunities where I can contribute to robotics, automation, AI, industrial technology, networking, or engineering projects.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:fitadwioktaviaits@gmail.com?subject=Opportunity%20for%20Fita%20Dwi%20Oktavia">Start a Conversation ✉</a>
+            <a class="btn btn-secondary" href="https://wa.me/6281212148282" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <a class="contact-item" href="mailto:fitadwioktaviaits@gmail.com">
+            <span class="contact-icon">✉</span><span>fitadwioktaviaits@gmail.com</span>
+          </a>
+          <a class="contact-item" href="https://wa.me/6281212148282" target="_blank" rel="noopener">
+            <span class="contact-icon">◉</span><span>081212148282 · WhatsApp</span>
+          </a>
+          <a class="contact-item" href="https://linkedin.com/in/fita-oktavia/" target="_blank" rel="noopener">
+            <span class="contact-icon">in</span><span>linkedin.com/in/fita-oktavia/</span>
+          </a>
+          <div class="contact-item">
+            <span class="contact-icon">⌖</span><span>Jakarta, Indonesia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Fita Dwi Oktavia. Built with curiosity &amp; code.</span>
+      <span>Electrical Automation · AI · Robotics · Engineering</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
       });
-    </script>
-  </body>
-</html>
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close">&times;</button><button class="lightbox-fullscreen" type="button">Full screen</button><img alt="">';
+    document.body.appendChild(lightbox);
+    const lightboxImage = lightbox.querySelector('img');
+    const closeLightbox = () => lightbox.classList.remove('open');
+    lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeLightbox();
+    });
+    lightbox.querySelector('.lightbox-fullscreen').addEventListener('click', () => {
+      const target = lightbox.requestFullscreen ? lightbox : lightboxImage;
+      if (target.requestFullscreen) target.requestFullscreen();
+    });
+    document.querySelectorAll('.doc-image, .hero-photo').forEach(image => {
+      image.classList.add('lightbox-trigger');
+      image.addEventListener('click', () => {
+        lightboxImage.src = image.currentSrc || image.src;
+        lightbox.classList.add('open');
+      });
+    });
+    document.querySelectorAll('.documentation-strip').forEach(strip => {
+      if (strip.querySelectorAll('.doc-image').length <= 4) strip.classList.add('centered');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open'));
+    });
+  </script>
+
+
+</body></html>
