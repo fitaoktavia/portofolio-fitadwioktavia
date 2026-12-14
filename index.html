@@ -528,10 +528,10 @@
         if (image.dataset.originalSrc) image.src = image.dataset.originalSrc;
       });
     }
-    document.querySelectorAll('.doc-image').forEach(image => {
+    document.querySelectorAll('.doc-image, .hero-photo').forEach(image => {
       resolvePortfolioImage(image);
       image.classList.add('lightbox-trigger');
-      image.alt = image.alt || 'Dokumentasi portofolio';
+      image.alt = image.alt || (image.classList.contains('hero-photo') ? 'Foto utama portofolio' : 'Dokumentasi portofolio');
     });
     document.addEventListener('click', event => {
       const image = event.target.closest('.doc-image, .hero-photo');

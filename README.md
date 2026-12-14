@@ -77,3 +77,10 @@ Ganti dengan URL backend yang benar, tanpa slash di akhir. Commit `portofolio.ht
 - Upload gambar untuk Experience, Projects, dan Achievements menyimpan file asli ke `documentation/<kategori>/` di repository GitHub dan langsung menampilkan preview di editor.
 - Tombol hapus pada setiap thumbnail menghapus file gambar dari repository GitHub melalui endpoint admin `DELETE /api/delete-image`, lalu menyimpan perubahan `index.html`.
 - Setelah mengganti file backend, lakukan redeploy service Render. Pastikan environment variable `GITHUB_TOKEN`, `ADMIN_PASSWORD`, `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_BRANCH`, dan `ALLOWED_ORIGINS` sudah benar. Token GitHub harus memiliki akses Contents: Read and write.
+
+## Pembaruan perbaikan gambar
+- Thumbnail editor mengambil gambar dari URL raw GitHub, bukan dari domain Render, sehingga path relatif tidak lagi salah diarahkan ke backend.
+- Upload memvalidasi tipe gambar dan menampilkan notifikasi SweetAlert Toast untuk keberhasilan maupun kegagalan. Jika CDN SweetAlert tidak tersedia, editor tetap memiliki notifikasi cadangan.
+- Foto utama dapat dihapus. Saat foto utama diganti, editor menyimpan path baru terlebih dahulu lalu mencoba menghapus file lama dari folder `documentation/hero/`.
+- Penghapusan galeri menyimpan perubahan HTML terlebih dahulu sebelum menghapus file dari GitHub, untuk mengurangi risiko halaman publik menunjuk ke file yang sudah terhapus.
+- Setelah deploy ZIP ini, pastikan `API_BASE` di `portofolio.html` menunjuk ke URL backend Render yang aktif dan origin GitHub Pages tercantum di `ALLOWED_ORIGINS`.
