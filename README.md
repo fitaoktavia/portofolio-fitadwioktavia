@@ -32,9 +32,10 @@ Deploy `server.js` sebagai Node.js web service di Render, Railway, atau VPS. Run
 | `GITHUB_BRANCH` | `main` (sesuaikan dengan branch default repository) |
 | `GITHUB_TOKEN` | Fine-grained token, Contents read/write |
 | `ALLOWED_ORIGINS` | `https://fitaoktavia.github.io` |
+| `ADMIN_PASSWORD` | Password admin rahasia (minimal 16 karakter disarankan) |
 | `PORT` | Diatur otomatis oleh hosting (lokal default 3000) |
 
-Health check: `https://URL-BACKEND/api/health`. Pastikan `githubConfigured` bernilai `true`.
+Health check: `https://URL-BACKEND/api/health`. Pastikan `githubConfigured` dan `adminConfigured` bernilai `true`.
 
 ## 3. Hubungkan editor ke backend
 
@@ -46,7 +47,14 @@ const API_BASE = 'https://YOUR-PORTFOLIO-API.onrender.com';
 
 Ganti dengan URL backend yang benar, tanpa slash di akhir. Commit `portofolio.html` ke repository GitHub Pages.
 
-## 4. Cara kerja
+## 4. Keamanan editor
+
+- Saat editor dibuka, browser meminta password admin melalui prompt lalu menukar password dengan session token acak yang disimpan hanya di memori halaman.
+- Endpoint `POST /api/save` dan `POST /api/upload` wajib membawa session token. Token sesi berlaku maksimal 8 jam dan diperpanjang saat digunakan.
+- `ADMIN_PASSWORD` hanya disimpan di Environment Variables backend. Jangan menaruh password atau `GITHUB_TOKEN` di HTML.
+- Sesi disimpan di memori proses; restart/instance sleep akan meminta login ulang. Gunakan hanya satu instance backend kecuali sesi dipindahkan ke penyimpanan bersama.
+
+## 5. Cara kerja
 
 1. Editor membaca `index.html` terbaru dari GitHub API.
 2. Saat gambar diunggah, browser mengirim gambar ke backend.

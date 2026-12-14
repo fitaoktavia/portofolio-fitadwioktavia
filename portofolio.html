@@ -61,6 +61,7 @@
     // Ganti dengan URL backend Node.js yang sudah di-deploy. Jangan masukkan token GitHub di sini.
     const API_BASE = 'https://YOUR-PORTFOLIO-API.onrender.com';
     let storageMode = 'detecting';
+    let adminSessionToken = '';
     const pageBase = new URL('.', window.location.href);
     function apiUrl(route) {
       const base = API_BASE.includes('YOUR-PORTFOLIO-API')
@@ -68,6 +69,7 @@
         : new URL(API_BASE.endsWith('/') ? API_BASE : API_BASE + '/');
       return new URL(route.replace(/^\//, ''), base);
     }
+    function authHeaders(extra = {}) { return {...extra, ...(adminSessionToken ? {Authorization: `Bearer ${adminSessionToken}`} : {})}; }
     async function readResponse(response, expectedType = 'json') {
       const contentType = response.headers.get('content-type') || '';
       if (expectedType === 'json' && !contentType.includes('application/json')) {
@@ -84,7 +86,7 @@
       }
       const html = '<!DOCTYPE html>\n' + portfolioDocument.documentElement.outerHTML;
       const response = await fetch(apiUrl('api/save'), {
-        method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({html})
+        method: 'POST', headers: authHeaders({'Content-Type':'application/json'}), body: JSON.stringify({html})
       });
       const result = await readResponse(response, 'json');
       notify(result.message || 'index.html berhasil di-commit ke GitHub. GitHub Pages akan deploy otomatis.');
@@ -203,7 +205,7 @@
         reader.readAsDataURL(file);
       });
       const response = await fetch(apiUrl('api/upload'), {
-        method:'POST', headers:{'Content-Type':'application/json'},
+        method:'POST', headers:authHeaders({'Content-Type':'application/json'}),
         body:JSON.stringify({folder, fileName:file.name, data})
       });
       const result = await readResponse(response, 'json');
@@ -511,6 +513,13 @@
 
     async function initialize(openSections = []) {
       try {
+        const password = window.prompt('Masukkan password admin untuk membuka editor portofolio:');
+        if (password === null || !password) throw new Error('Login admin dibatalkan. Muat ulang halaman untuk mencoba lagi.');
+        const loginResponse = await fetch(apiUrl('api/login'), {
+          method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({password})
+        });
+        const loginResult = await readResponse(loginResponse, 'json');
+        adminSessionToken = loginResult.token;
         const apiResponse = await fetch(apiUrl('api/index'), { cache: 'no-store' });
         const apiResult = await readResponse(apiResponse, 'json');
         if (typeof apiResult.html !== 'string') throw new Error('Backend tidak mengembalikan index.html.');
@@ -531,7 +540,7 @@
         });
         const note = document.createElement('p');
         note.style.cssText = 'background:#eaf8ef;border:1px solid #b8e4c5;padding:12px 16px;border-radius:12px;font-size:12px;line-height:1.7';
-        note.textContent = 'Terhubung ke GitHub. Upload gambar disimpan sebagai file asli di documentation sesuai kategori; perubahan index.html di-commit otomatis dan GitHub Pages akan menerbitkannya.';
+        note.textContent = 'Login admin berhasil. Upload gambar disimpan sebagai file asli di documentation sesuai kategori; perubahan index.html di-commit otomatis dan GitHub Pages akan menerbitkannya. Sesi berlaku maksimal 8 jam selama backend aktif.';
         editor.prepend(note);
       } catch (error) {
         storageMode = 'offline';

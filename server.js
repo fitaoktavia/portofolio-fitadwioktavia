@@ -4,6 +4,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 3000);
@@ -11,6 +12,9 @@ const GH_OWNER = process.env.GITHUB_OWNER || "fitaoktavia";
 const GH_REPO = process.env.GITHUB_REPO || "portofolio-fitadwioktavia";
 const GH_BRANCH = process.env.GITHUB_BRANCH || "main";
 const GH_TOKEN = process.env.GITHUB_TOKEN || "";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
+const sessions = new Map();
+const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "https://fitaoktavia.github.io,http://localhost:3000,http://127.0.0.1:3000")
   .split(",").map(v => v.trim()).filter(Boolean);
 const MAX_BODY = 14 * 1024 * 1024;
@@ -78,6 +82,20 @@ async function githubRequest(apiPath, options = {}) {
   }
   return payload;
 }
+
+function requireAdmin(req, res) {
+  const header = req.headers.authorization || "";
+  const token = header.startsWith("Bearer ") ? header.slice(7) : "";
+  const expires = sessions.get(token);
+  if (!token || !expires || expires < Date.now()) {
+    if (token) sessions.delete(token);
+    sendJson(res, 401, {error:"Sesi admin tidak valid atau kedaluwarsa. Silakan login kembali."});
+    return false;
+  }
+  sessions.set(token, Date.now() + SESSION_TTL_MS);
+  return true;
+}
+
 function encodePath(p) { return p.split("/").map(encodeURIComponent).join("/"); }
 async function getFileSha(repoPath) {
   try {
@@ -111,8 +129,21 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
   try {
     if (req.method === "GET" && pathname === "/api/health") {
-      return sendJson(res, 200, {ok:true, githubConfigured:Boolean(GH_TOKEN), repository:`${GH_OWNER}/${GH_REPO}`, branch:GH_BRANCH});
+      return sendJson(res, 200, {ok:true, githubConfigured:Boolean(GH_TOKEN), adminConfigured:Boolean(ADMIN_PASSWORD), repository:`${GH_OWNER}/${GH_REPO}`, branch:GH_BRANCH});
     }
+    if (req.method === "POST" && pathname === "/api/login") {
+      if (!ADMIN_PASSWORD) return sendJson(res, 503, {error:"ADMIN_PASSWORD belum dikonfigurasi di backend."});
+      const body = await readJson(req);
+      const supplied = Buffer.from(String(body.password || ""));
+      const expected = Buffer.from(ADMIN_PASSWORD);
+      if (supplied.length !== expected.length || !crypto.timingSafeEqual(supplied, expected)) {
+        return sendJson(res, 401, {error:"Password admin salah."});
+      }
+      const token = crypto.randomBytes(32).toString("hex");
+      sessions.set(token, Date.now() + SESSION_TTL_MS);
+      return sendJson(res, 200, {ok:true, token, expiresIn:SESSION_TTL_MS});
+    }
+    if ((req.method === "POST" && (pathname === "/api/save" || pathname === "/api/upload")) && !requireAdmin(req, res)) return;
     if (req.method === "GET" && pathname === "/api/index") {
       if (!requireGitHub(res)) return;
       const file = await githubRequest(`/repos/${GH_OWNER}/${GH_REPO}/contents/index.html?ref=${encodeURIComponent(GH_BRANCH)}`);

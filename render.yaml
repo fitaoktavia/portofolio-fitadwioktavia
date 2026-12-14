@@ -17,3 +17,5 @@ services:
         sync: false
       - key: ALLOWED_ORIGINS
         value: https://fitaoktavia.github.io
+      - key: ADMIN_PASSWORD
+        sync: false
