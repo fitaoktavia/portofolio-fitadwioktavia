@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!doctype html>
 <html lang="id">
   <head>
@@ -879,10 +880,219 @@
           <a href="#projects">Projects</a>
           <a href="#skills">Skills</a>
           <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+=======
+<!DOCTYPE html>
+<html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio website of FITA DWI OKTAVIA — Electrical Automation Engineering graduate, robotics, automation, AI, network engineering and industrial data acquisition.">
+  <meta name="theme-color" content="#73c8ff">
+  <!-- Media uploaded by the portfolio editor is stored as regular files under documentation/<category>/. -->
+  <title>FITA DWI OKTAVIA — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky:#72c8ff; --sky2:#a9e0ff; --deep:#1677b8; --ink:#153247;
+      --muted:#667b8b; --white:#ffffff; --soft:#f3fbff; --line:#d9edf9;
+      --shadow:0 20px 60px rgba(24,119,184,.13);
+      --radius:26px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    html, body, body *{font-family:'Poppins',sans-serif;} body{font-family:'Poppins',sans-serif;color:var(--ink);background:#fff;line-height:1.7;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1120px,92%);margin:auto}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(217,237,249,.8)}
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-weight:800;letter-spacing:.08em;color:var(--deep);font-size:18px}
+    .nav-links{display:flex;gap:27px;align-items:center;font-size:13px;font-weight:600;color:#496779}
+    .nav-links a{transition:.25s}
+    .nav-links a:hover{color:var(--deep)}
+    .nav-cta{background:var(--deep);color:white!important;padding:10px 17px;border-radius:999px;box-shadow:0 8px 20px rgba(22,119,184,.2)}
+    .menu{display:none;border:0;background:none;font-size:25px;color:var(--deep)}
+    .hero{min-height:100vh;position:relative;display:flex;align-items:center;padding:120px 0 70px;background:radial-gradient(circle at 15% 15%,#e8f8ff 0 20%,transparent 40%),linear-gradient(135deg,#fff 0%,#f6fcff 55%,#e9f8ff 100%);overflow:hidden}
+    .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
+    .blob.one{width:430px;height:430px;background:#b9e7ff;right:-150px;top:-120px}
+    .blob.two{width:240px;height:240px;background:#d9f3ff;left:-100px;bottom:-70px}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:65px;align-items:center;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;gap:9px;align-items:center;padding:8px 14px;border-radius:999px;background:white;border:1px solid var(--line);color:var(--deep);font-size:12px;font-weight:700;box-shadow:0 8px 30px rgba(24,119,184,.08);margin-bottom:20px}
+    .eyebrow i{width:8px;height:8px;background:var(--sky);border-radius:50%;display:block;box-shadow:0 0 0 5px #e3f6ff}
+    h1{font-size:clamp(42px,6vw,72px);line-height:1.03;letter-spacing:-.05em;margin-bottom:20px;color:#123247}
+    h1 span{color:var(--deep)}
+    .hero-copy{font-size:16px;color:var(--muted);max-width:680px}
+    .hero-copy b{color:var(--ink)}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin:28px 0}
+    .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border-radius:13px;font-weight:700;font-size:13px;transition:.25s;border:1px solid transparent}
+    .btn-primary{background:var(--deep);color:white;box-shadow:0 12px 28px rgba(22,119,184,.22)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 35px rgba(22,119,184,.28)}
+    .btn-secondary{background:white;border-color:var(--line);color:var(--deep)}
+    .btn-secondary:hover{transform:translateY(-3px);border-color:var(--sky)}
+    .socials{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px}
+    .socials a{padding:8px 12px;background:white;border:1px solid var(--line);border-radius:10px;font-weight:600}
+    .hero-photo-wrap{position:relative;justify-self:end;width:min(390px,100%)}
+    .hero-photo-wrap::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:2px solid #bce8ff;border-radius:36px;transform:rotate(-5deg)}
+    .hero-photo{position:relative;border-radius:34px;overflow:hidden;box-shadow:var(--shadow);border:7px solid white;aspect-ratio:4/5;object-fit:cover;object-position:center 25%}
+    .photo-label{position:absolute;right:-20px;bottom:25px;background:white;border:1px solid var(--line);padding:13px 17px;border-radius:16px;box-shadow:var(--shadow);font-size:11px;font-weight:700;color:var(--deep)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:26px;max-width:620px}
+    .stat{padding:16px;border:1px solid var(--line);background:rgba(255,255,255,.78);border-radius:16px}
+    .stat strong{font-size:21px;color:var(--deep);display:block}
+    .stat span{font-size:10px;color:var(--muted)}
+    section{padding:105px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:48px}
+    .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--deep);margin-bottom:9px}
+    .section-head h2{font-size:clamp(30px,4vw,45px);line-height:1.1;letter-spacing:-.04em}
+    .section-head p{max-width:480px;color:var(--muted);font-size:13px}
+    .about{background:var(--soft)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+    .about-box{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:0 10px 35px rgba(22,119,184,.05)}
+    .about-box h3{margin-bottom:12px;font-size:18px}
+    .about-box p{color:var(--muted);font-size:13px}
+    .education{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+    .education strong{display:block;color:var(--ink);font-size:14px}
+    .education span{color:var(--muted);font-size:12px}
+    .timeline{position:relative;margin-left:14px;padding-left:35px}
+    .timeline::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:linear-gradient(var(--sky),#dff5ff)}
+    .timeline-item{position:relative;margin-bottom:30px}
+    .timeline-dot{position:absolute;left:-48px;top:17px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:white;border:2px solid #bfe9ff;font-size:14px;box-shadow:0 5px 18px rgba(22,119,184,.1)}
+    .experience-card{background:white;border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 10px 35px rgba(22,119,184,.05)}
+    .card-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+    .experience-card h3{font-size:18px;line-height:1.3}
+    .role{font-size:12px;font-weight:600;color:var(--deep);margin-top:4px}
+    .date{font-size:11px;font-weight:700;color:var(--deep);white-space:nowrap;background:#eaf8ff;padding:6px 10px;border-radius:999px}
+    .location{display:block;color:#8498a6;font-size:11px;margin:9px 0 14px}
+    .experience-card ul,.project-bullets{padding-left:19px;color:var(--muted);font-size:12px}
+    .experience-card li,.project-bullets li{margin-bottom:6px}
+    .projects{background:linear-gradient(#fff,#f7fcff)}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .project-card{position:relative;border:1px solid var(--line);border-radius:24px;padding:27px;background:white;min-height:310px;transition:.3s;overflow:hidden}
+    .project-card::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-75px;top:-75px;background:#e8f8ff}
+    .project-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b8e5fb}
+    .project-number{position:absolute;right:22px;top:18px;color:#c8ebfc;font-weight:800;font-size:28px;z-index:1}
+    .project-content{position:relative;z-index:2}
+    .project-tag{display:inline-block;color:var(--deep);background:#eaf8ff;padding:5px 9px;border-radius:999px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:13px}
+    .project-card h3{font-size:18px;line-height:1.3;margin-bottom:10px;max-width:85%}
+    .project-card p{font-size:12px;color:var(--muted);margin-bottom:14px}
+    .chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+    .chips span{font-size:9px;font-weight:700;color:#487086;border:1px solid var(--line);background:#fbfeff;padding:5px 8px;border-radius:999px}
+    .skills{background:var(--soft)}
+    .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .skill-group{padding:24px;background:white;border:1px solid var(--line);border-radius:20px}
+    .skill-group h3{font-size:14px;margin-bottom:10px}
+    .mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+    .mini-card{display:flex;gap:15px;align-items:flex-start;padding:20px;background:white;border:1px solid var(--line);border-radius:18px}
+    .mini-icon{width:32px;height:32px;flex:none;border-radius:10px;background:#eaf8ff;color:var(--deep);display:grid;place-items:center}
+    .mini-card h3{font-size:13px;line-height:1.35}
+    .mini-card p{font-size:10px;color:var(--muted);margin-top:3px}
+    .achievements{margin-top:42px}
+    .achievement-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .achievement{padding:18px;border:1px solid var(--line);background:white;border-radius:18px;min-height:130px}
+    .achievement strong{display:block;font-size:18px;color:var(--deep);margin-bottom:7px}
+    .achievement span{display:block;color:var(--muted);font-size:10px;line-height:1.55}
+    .contact{background:#123247;color:white;position:relative;overflow:hidden}
+    .contact::before{content:"";position:absolute;width:450px;height:450px;border-radius:50%;right:-170px;top:-220px;background:rgba(114,200,255,.15)}
+    .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;position:relative;z-index:1}
+    .contact .kicker{color:var(--sky2)}
+    .contact h2{font-size:clamp(32px,4vw,50px);line-height:1.08;letter-spacing:-.04em}
+    .contact p{color:#b9d0de;font-size:13px;margin-top:15px;max-width:570px}
+    .contact-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:25px;backdrop-filter:blur(10px)}
+    .contact-item{display:flex;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px}
+    .contact-item:last-child{border-bottom:0}
+    .contact-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:rgba(114,200,255,.16);color:var(--sky2)}
+    footer{background:#0d2637;color:#8eabbc;padding:22px 0;font-size:10px}
+    footer .footer-inner{display:flex;justify-content:space-between;gap:20px}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.show{opacity:1;transform:none}
+    .documentation-strip{display:flex;flex-wrap:wrap;gap:12px;overflow-x:auto;padding:14px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin;justify-content:flex-start;align-items:flex-start}
+    .documentation-strip.centered{justify-content:center}
+    .documentation-strip:empty{display:none}
+    .documentation-strip .doc-image{display:block;width:clamp(150px,22vw,220px);min-width:150px;height:150px;object-fit:contain;border-radius:14px;border:1px solid var(--line);cursor:zoom-in;scroll-snap-align:start;background:#f3f8fb;padding:3px;transition:transform .2s ease,box-shadow .2s ease}
+    .documentation-strip .doc-image:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(18,50,71,.13)}
+    .documentation-strip .doc-image[hidden]{display:none}
+    @media(max-width:520px){.documentation-strip{flex-wrap:nowrap}.documentation-strip .doc-image{width:190px;min-width:190px;height:135px}}
+    .lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(7,24,36,.92)}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:96vw;max-height:92vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 70px rgba(0,0,0,.35)}
+    .lightbox-close,.lightbox-fullscreen{position:absolute;top:18px;border:0;border-radius:999px;background:white;color:#123247;font-weight:800;cursor:pointer}
+    .lightbox-close{right:18px;width:44px;height:44px;font-size:22px}
+    .lightbox-fullscreen{right:72px;padding:12px 16px;font-size:12px}
+    .hero-photo{cursor:zoom-in}
+    @media(max-width:850px){
+      .nav-links{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:white;border-bottom:1px solid var(--line);flex-direction:column}
+      .nav-links.open{display:flex}
+      .menu{display:block}
+      .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+      .hero-photo-wrap{justify-self:center;max-width:330px;order:-1}
+      .hero{padding-top:110px}
+      .section-head{display:block}
+      .section-head p{margin-top:15px}
+      .project-grid,.skills-grid,.mini-grid{grid-template-columns:1fr}
+      .achievement-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:520px){
+      .stats{grid-template-columns:1fr}
+      .card-top{display:block}
+      .date{display:inline-block;margin-top:10px}
+      .achievement-grid{grid-template-columns:1fr}
+      section{padding:75px 0}
+      .hero-actions .btn{width:100%;justify-content:center}
+      footer .footer-inner{display:block}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#home">PORTOFOLIO</a>
+      <button class="menu" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="blob one"></div><div class="blob two"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><i></i> ELECTRICAL AUTOMATION ENGINEERING</div>
+          <h1>Hi, I'm <span>Fita.</span><br>I build things<br>that <span>work.</span></h1>
+          <p class="hero-copy">
+            A recent <b>Electrical Automation Engineering</b> graduate from Institut Teknologi Sepuluh Nopember (ITS),
+            interested in <b>robotics, automation, artificial intelligence, and engineering systems</b>.
+            I enjoy turning technical ideas into practical systems through data, software, hardware, and automation.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore My Projects ↗</a>
+            <a class="btn btn-secondary" href="mailto:fitadwioktaviaits@gmail.com?subject=Hello%20Fita%20—%20Portfolio">Email Me ✉</a>
+            <a class="btn btn-secondary" href="https://wa.me/6281212148282" target="_blank" rel="noopener">WhatsApp ↗</a>
+          </div>
+          <div class="socials">
+            <span>Find me on</span>
+            <a href="https://linkedin.com/in/fita-oktavia/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>3.47</strong><span>GPA / 4.00 · ITS</span></div>
+            <div class="stat"><strong>7+</strong><span>Technical Projects</span></div>
+            <div class="stat"><strong>Robotics &amp; AI</strong><span>Core Interests</span></div>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" src="documentation/hero/WhatsApp-Image-2026-12-15-at-00-01-49-1797273539614.jpg" alt="Portrait of Fita Dwi Oktavia" data-path="documentation/hero/WhatsApp-Image-2026-12-15-at-00-01-49-1797273539614.jpg">
+          <div class="photo-label">OPEN TO OPPORTUNITIES ✦</div>
+>>>>>>> ed205d5d72960aee9116727afa70b54c6565961d
         </div>
       </div>
     </nav>
 
+<<<<<<< HEAD
     <main>
       <section class="hero" id="home">
         <div class="blob one"></div>
@@ -922,6 +1132,23 @@
                 rel="noopener"
                 >WhatsApp ↗</a
               >
+=======
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">01 — About</div><h2>A little about me.</h2></div>
+          <p>Engineering mindset, hands-on projects, and a curiosity for technology that connects the physical and digital worlds.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-box reveal">
+            <h3>Profile</h3>
+            <p>A recent graduate of Institut Teknologi Sepuluh Nopember (ITS) with a degree in Electrical Automation Engineering.
+              Experienced in technical projects involving industrial data acquisition, monitoring systems, network infrastructure,
+              web development, computer vision, Artificial Inteligents and robotics</p>
+            <div class="education">
+              <strong>Institut Teknologi Sepuluh Nopember — Surabaya</strong>
+              <span>Electrical Automation Engineering · Aug 2022 – Aug 2026 · GPA 3.47/4.00</span>
+>>>>>>> ed205d5d72960aee9116727afa70b54c6565961d
             </div>
             <div class="socials">
               <span>Find me on</span>
@@ -944,6 +1171,7 @@
               </div>
             </div>
           </div>
+<<<<<<< HEAD
           <div class="hero-photo-wrap">
             <img
               class="hero-photo"
@@ -1005,6 +1233,15 @@
                 <span>Industrial Data</span><span>Network Engineering</span
                 ><span>Web Development</span>
               </div>
+=======
+          <div class="about-box reveal">
+            <h3>What I bring</h3>
+            <p>Strong problem-solving, critical thinking, teamwork, and project coordination skills, with the ability to work
+              effectively both independently and in a team.</p>
+            <div class="chips" style="margin-top:20px">
+              <span>Robotics</span><span>Automation</span><span>Artificial Intelligence</span>
+              <span>Industrial Data</span><span>Network Engineering</span><span>Web Development</span>
+>>>>>>> ed205d5d72960aee9116727afa70b54c6565961d
             </div>
           </div>
         </div>
