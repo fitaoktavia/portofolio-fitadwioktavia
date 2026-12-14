@@ -90,7 +90,7 @@ Ganti dengan URL backend yang benar, tanpa slash di akhir. Commit `portofolio.ht
 
 
 ## Pembaruan pengurutan dan pendidikan
-- Editor Experience, Projects, dan Achievements mendukung drag-and-drop dengan handle tahan/geser, termasuk perangkat layar sentuh. Perubahan urutan langsung disimpan ke `index.html` di GitHub.
+- Editor Experience, Projects, dan Achievements menyediakan tombol panah atas/bawah untuk memindahkan item satu posisi per klik. Tombol nonaktif ketika item sudah berada di posisi paling atas atau paling bawah. Perubahan urutan langsung disimpan ke `index.html` di GitHub.
 - Urutan halaman publik mengikuti urutan DOM yang disimpan editor; nomor project diperbarui otomatis setelah pengurutan.
-- Bagian About menyediakan tombol Tambah Pendidikan, hapus pendidikan, edit institusi/detail, dan drag-and-drop untuk mengatur urutan.
+- Bagian About menyediakan tombol Tambah Pendidikan, hapus pendidikan, edit institusi/detail, serta tombol panah atas/bawah untuk mengatur urutan pendidikan satu posisi per klik.
 - Penyimpanan HTML diserialisasi agar request commit tidak saling mendahului. Tombol simpan juga dikunci selama proses submit sehingga satu klik menjalankan satu proses penyimpanan.

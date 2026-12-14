@@ -27,7 +27,7 @@
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}
     label{display:block;font-size:11px;font-weight:800;color:#3e6278;margin-bottom:6px}
     input,textarea{width:100%;border:1px solid #cce4f2;border-radius:10px;padding:11px 12px;color:var(--ink);font:12px/1.5 'Poppins',sans-serif;background:#fbfdff}
-    textarea{min-height:90px;resize:vertical}.card-editor{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}.sortable-handle{display:flex;align-items:center;gap:8px;margin:-2px 0 12px;color:#54758a;font-size:11px;font-weight:700;cursor:grab;touch-action:none;user-select:none}.sortable-handle:active{cursor:grabbing}.sortable-handle .grip{font-size:20px;line-height:1;color:var(--blue)}.sortable-item.is-dragging{opacity:.45;border:2px dashed var(--blue);background:#f2faff}.sortable-list{min-height:12px}.sort-hint{font-size:11px;color:var(--muted);margin:0 0 12px}.education-editor-list{margin:14px 0}.education-editor-list .card-editor{background:#fbfdff}
+    textarea{min-height:90px;resize:vertical}.card-editor{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}.sortable-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px 0 12px;color:#54758a;font-size:11px;font-weight:700}.sort-arrows{display:flex;gap:6px}.sort-arrow{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--blue);font-size:18px;font-weight:800;cursor:pointer}.sort-arrow:hover:not(:disabled){background:var(--soft);border-color:var(--blue)}.sort-arrow:disabled{opacity:.32;cursor:not-allowed}.sortable-list{min-height:12px}.sort-hint{font-size:11px;color:var(--muted);margin:0 0 12px}.education-editor-list{margin:14px 0}.education-editor-list .card-editor{background:#fbfdff}
     .card-editor h3{font-size:14px;margin:0 0 14px}.save-row{display:flex;justify-content:flex-end;margin-top:16px}
     .gallery-editor{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.gallery-editor small{color:var(--muted)}
     .gallery-previews{display:flex;gap:10px;overflow-x:auto;padding:10px 0}.gallery-preview{position:relative;width:180px;min-width:180px}
@@ -417,69 +417,74 @@
       wrapper.classList.add('sortable-item');
       wrapper.dataset.sortLabel = label;
       wrapper._sourceItem = sourceItem;
-      const handle = document.createElement('div');
-      handle.className = 'sortable-handle';
-      handle.setAttribute('role', 'button');
-      handle.setAttribute('aria-label', `Tahan dan geser untuk mengurutkan ${label}`);
-      handle.innerHTML = '<span class="grip">⠿</span><span>Tahan dan geser untuk mengubah urutan</span>';
-      wrapper.prepend(handle);
-      let dragging = false;
-      let moved = false;
-      let startX = 0, startY = 0;
-      const onMove = event => {
-        if (!dragging) return;
-        const dx = Math.abs(event.clientX - startX), dy = Math.abs(event.clientY - startY);
-        if (dx + dy > 4) moved = true;
-        if (!moved) return;
-        const under = document.elementFromPoint(event.clientX, event.clientY)?.closest('.sortable-item');
-        if (!under || under === wrapper || under.parentElement !== wrapper.parentElement) return;
-        const rect = under.getBoundingClientRect();
-        const after = event.clientY > rect.top + rect.height / 2;
-        under.parentElement.insertBefore(wrapper, after ? under.nextSibling : under);
-      };
-      const onEnd = async () => {
-        if (!dragging) return;
-        dragging = false;
-        document.removeEventListener('pointermove', onMove);
-        document.removeEventListener('pointerup', onEnd);
-        document.removeEventListener('pointercancel', onEnd);
-        wrapper.classList.remove('is-dragging');
-        if (!moved) return;
-        const list = wrapper.parentElement;
-        const ordered = Array.from(list.querySelectorAll(':scope > .sortable-item'));
-        ordered.forEach((editorItem, index) => {
-          const source = editorItem._sourceItem;
-          if (source && source.parentElement) source.parentElement.appendChild(source);
-          const heading = editorItem.querySelector('h3');
+      const controls = document.createElement('div');
+      controls.className = 'sortable-controls';
+      const caption = document.createElement('span');
+      caption.textContent = `Urutan ${label}`;
+      const arrows = document.createElement('div');
+      arrows.className = 'sort-arrows';
+      const up = document.createElement('button');
+      up.type = 'button'; up.className = 'sort-arrow'; up.innerHTML = '&#8593;';
+      up.title = `Pindahkan ${label} ke atas`; up.setAttribute('aria-label', up.title);
+      const down = document.createElement('button');
+      down.type = 'button'; down.className = 'sort-arrow'; down.innerHTML = '&#8595;';
+      down.title = `Pindahkan ${label} ke bawah`; down.setAttribute('aria-label', down.title);
+      arrows.append(up, down); controls.append(caption, arrows); wrapper.prepend(controls);
+
+      const refresh = () => {
+        const items = Array.from(wrapper.parentElement.querySelectorAll(':scope > .sortable-item'));
+        const index = items.indexOf(wrapper);
+        up.disabled = index <= 0;
+        down.disabled = index < 0 || index >= items.length - 1;
+        items.forEach((item, i) => {
+          const heading = item.querySelector('h3');
           const titleMap = {Experience:'Pengalaman', Projects:'Proyek', Achievements:'Pencapaian', Pendidikan:'Pendidikan'};
-          if (heading && titleMap[editorItem.dataset.sortLabel]) heading.textContent = `${titleMap[editorItem.dataset.sortLabel]} ${index + 1}`;
+          if (heading && titleMap[item.dataset.sortLabel]) heading.textContent = `${titleMap[item.dataset.sortLabel]} ${i + 1}`;
         });
-        // Refresh project numbering to reflect the saved visual order.
+      };
+
+      const move = async direction => {
+        const list = wrapper.parentElement;
+        const items = Array.from(list.querySelectorAll(':scope > .sortable-item'));
+        const index = items.indexOf(wrapper);
+        const target = items[index + direction];
+        if (!target) return;
+        if (direction < 0) list.insertBefore(wrapper, target);
+        else list.insertBefore(target, wrapper);
+
+        // Mirror editor order into the actual portfolio document before saving.
+        const ordered = Array.from(list.querySelectorAll(':scope > .sortable-item'));
+        ordered.forEach(editorItem => {
+          const source = editorItem._sourceItem;
+          if (source?.parentElement) source.parentElement.appendChild(source);
+        });
         if (listSelector === 'projects') {
           portfolioDocument.querySelectorAll('#projects .project-card').forEach((card, i) => {
             const number = card.querySelector('.project-number');
             if (number) number.textContent = String(i + 1).padStart(2, '0');
           });
         }
+        ordered.forEach((item, i) => {
+          const itemButtons = item.querySelectorAll('.sort-arrow');
+          if (itemButtons[0]) itemButtons[0].disabled = i === 0;
+          if (itemButtons[1]) itemButtons[1].disabled = i === ordered.length - 1;
+          const heading = item.querySelector('h3');
+          const titleMap = {Experience:'Pengalaman', Projects:'Proyek', Achievements:'Pencapaian', Pendidikan:'Pendidikan'};
+          if (heading && titleMap[item.dataset.sortLabel]) heading.textContent = `${titleMap[item.dataset.sortLabel]} ${i + 1}`;
+        });
         try { await saveDocument(); notify(`Urutan ${label} berhasil diperbarui.`); }
         catch (error) { notify(`Gagal menyimpan urutan: ${error.message}`, 'error'); }
       };
-      handle.addEventListener('pointerdown', event => {
-        if (event.button !== undefined && event.button !== 0) return;
-        dragging = true; moved = false; startX = event.clientX; startY = event.clientY;
-        wrapper.classList.add('is-dragging');
-        document.addEventListener('pointermove', onMove);
-        document.addEventListener('pointerup', onEnd);
-        document.addEventListener('pointercancel', onEnd);
-        event.preventDefault();
-      });
+      up.addEventListener('click', () => move(-1));
+      down.addEventListener('click', () => move(1));
+      queueMicrotask(refresh);
     }
 
     function makeSortableList(parent, label) {
       parent.classList.add('sortable-list');
       const hint = document.createElement('p');
       hint.className = 'sort-hint';
-      hint.textContent = 'Atur urutan dengan menahan ikon ⠿ lalu geser item. Perubahan tersimpan otomatis.';
+      hint.textContent = 'Gunakan tombol panah atas dan bawah untuk memindahkan item satu posisi. Tombol otomatis nonaktif pada batas urutan. Perubahan tersimpan otomatis.';
       parent.appendChild(hint);
     }
 
