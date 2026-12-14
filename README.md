@@ -49,8 +49,11 @@ Ganti dengan URL backend yang benar, tanpa slash di akhir. Commit `portofolio.ht
 
 ## 4. Keamanan editor
 
-- Saat editor dibuka, browser meminta password admin melalui prompt lalu menukar password dengan session token acak yang disimpan hanya di memori halaman.
-- Endpoint `POST /api/save` dan `POST /api/upload` wajib membawa session token. Token sesi berlaku maksimal 8 jam dan diperpanjang saat digunakan.
+- Saat editor dibuka, browser meminta password admin lalu menerima token sesi bertanda tangan HMAC. Token tidak disimpan dalam memori server, sehingga tetap dapat diverifikasi setelah Render restart atau request berpindah instance.
+- Endpoint penyimpanan, upload, dan hapus gambar memerlukan token sesi. Masa berlaku token maksimal 8 jam.
+- Token disimpan di `sessionStorage`, sehingga tetap tersedia saat halaman editor dimuat ulang pada tab yang sama dan dihapus saat tab ditutup.
+- Atur `SESSION_SECRET` di Render (gunakan nilai acak panjang). `render.yaml` mengatur agar Render membuat nilainya otomatis. Jika mengubah `SESSION_SECRET`, semua sesi lama akan tidak berlaku dan pengguna perlu login sekali lagi.
+- CORS mengizinkan header `Authorization` agar token dapat dikirim dari halaman GitHub Pages ke backend Render.
 - `ADMIN_PASSWORD` hanya disimpan di Environment Variables backend. Jangan menaruh password atau `GITHUB_TOKEN` di HTML.
 - Sesi disimpan di memori proses; restart/instance sleep akan meminta login ulang. Gunakan hanya satu instance backend kecuali sesi dipindahkan ke penyimpanan bersama.
 

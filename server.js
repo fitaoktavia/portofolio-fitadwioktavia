@@ -13,10 +13,19 @@ const GH_REPO = process.env.GITHUB_REPO || "portofolio-fitadwioktavia";
 const GH_BRANCH = process.env.GITHUB_BRANCH || "main";
 const GH_TOKEN = process.env.GITHUB_TOKEN || "";
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
-const sessions = new Map();
+// Stateless signed sessions survive Render restarts and work across instances.
+// Set SESSION_SECRET in Render for a dedicated signing key. If omitted, a
+// deterministic fallback is derived from the admin password and repository.
+const SESSION_SECRET = process.env.SESSION_SECRET || (ADMIN_PASSWORD
+  ? crypto.createHash("sha256").update(`${ADMIN_PASSWORD}|${GH_OWNER}/${GH_REPO}|portfolio-session-v1`).digest("hex")
+  : "");
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
-const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "https://fitaoktavia.github.io,http://localhost:3000,http://127.0.0.1:3000")
+// Always allow the published GitHub Pages editor origin. Additional origins may be
+// supplied through Render, but an accidental environment override cannot remove it.
+const REQUIRED_ORIGINS = ["https://fitaoktavia.github.io"];
+const CONFIGURED_ORIGINS = (process.env.ALLOWED_ORIGINS || "http://localhost:3000,http://127.0.0.1:3000")
   .split(",").map(v => v.trim()).filter(Boolean);
+const ALLOWED_ORIGINS = [...new Set([...REQUIRED_ORIGINS, ...CONFIGURED_ORIGINS])];
 const MAX_BODY = 14 * 1024 * 1024;
 const ALLOWED_FOLDERS = new Set(["hero", "experience", "project", "achievement", "about"]);
 const MIME = {
@@ -36,7 +45,8 @@ function cors(req, res) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Methods", "GET,POST,DELETE,OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    res.setHeader("Access-Control-Max-Age", "86400");
   }
 }
 function readJson(req) {
@@ -83,16 +93,32 @@ async function githubRequest(apiPath, options = {}) {
   return payload;
 }
 
+function signSession(payload) {
+  const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  const signature = crypto.createHmac("sha256", SESSION_SECRET).update(encoded).digest("base64url");
+  return `${encoded}.${signature}`;
+}
+function verifySession(token) {
+  if (!SESSION_SECRET || typeof token !== "string") return false;
+  const parts = token.split(".");
+  if (parts.length !== 2) return false;
+  const [encoded, suppliedSignature] = parts;
+  const expected = crypto.createHmac("sha256", SESSION_SECRET).update(encoded).digest();
+  let supplied;
+  try { supplied = Buffer.from(suppliedSignature, "base64url"); } catch { return false; }
+  if (supplied.length !== expected.length || !crypto.timingSafeEqual(supplied, expected)) return false;
+  try {
+    const payload = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8"));
+    return payload && payload.sub === "portfolio-admin" && Number.isFinite(payload.exp) && payload.exp > Date.now();
+  } catch { return false; }
+}
 function requireAdmin(req, res) {
   const header = req.headers.authorization || "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
-  const expires = sessions.get(token);
-  if (!token || !expires || expires < Date.now()) {
-    if (token) sessions.delete(token);
+  if (!verifySession(token)) {
     sendJson(res, 401, {error:"Sesi admin tidak valid atau kedaluwarsa. Silakan login kembali."});
     return false;
   }
-  sessions.set(token, Date.now() + SESSION_TTL_MS);
   return true;
 }
 
@@ -131,6 +157,10 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "GET" && pathname === "/api/health") {
       return sendJson(res, 200, {ok:true, githubConfigured:Boolean(GH_TOKEN), adminConfigured:Boolean(ADMIN_PASSWORD), repository:`${GH_OWNER}/${GH_REPO}`, branch:GH_BRANCH});
     }
+    if (req.method === "GET" && pathname === "/api/session") {
+      if (!requireAdmin(req, res)) return;
+      return sendJson(res, 200, {ok:true, expiresIn:SESSION_TTL_MS});
+    }
     if (req.method === "POST" && pathname === "/api/login") {
       if (!ADMIN_PASSWORD) return sendJson(res, 503, {error:"ADMIN_PASSWORD belum dikonfigurasi di backend."});
       const body = await readJson(req);
@@ -139,9 +169,10 @@ const server = http.createServer(async (req, res) => {
       if (supplied.length !== expected.length || !crypto.timingSafeEqual(supplied, expected)) {
         return sendJson(res, 401, {error:"Password admin salah."});
       }
-      const token = crypto.randomBytes(32).toString("hex");
-      sessions.set(token, Date.now() + SESSION_TTL_MS);
-      return sendJson(res, 200, {ok:true, token, expiresIn:SESSION_TTL_MS});
+      if (!SESSION_SECRET) return sendJson(res, 503, {error:"SESSION_SECRET belum tersedia. Atur SESSION_SECRET di environment Render."});
+      const expiresAt = Date.now() + SESSION_TTL_MS;
+      const token = signSession({sub:"portfolio-admin", iat:Date.now(), exp:expiresAt});
+      return sendJson(res, 200, {ok:true, token, expiresIn:SESSION_TTL_MS, expiresAt});
     }
     if (((req.method === "POST" && (pathname === "/api/save" || pathname === "/api/upload")) || (req.method === "DELETE" && pathname === "/api/delete-image")) && !requireAdmin(req, res)) return;
     if (req.method === "GET" && pathname === "/api/index") {
